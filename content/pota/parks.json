@@ -1,5 +1,5 @@
 {
- "fetched": "2026-11-27T22:03:56.817Z",
+ "fetched": "2026-11-28T22:03:27.240Z",
  "parks": [
   {
    "reference": "AU-0003",
@@ -16466,9 +16466,9 @@
    "longitude": 115.601,
    "grid": "OF76to",
    "locationDesc": "AU-WA",
-   "attempts": 5,
-   "activations": 4,
-   "qsos": 70,
+   "attempts": 7,
+   "activations": 5,
+   "qsos": 84,
    "website": "",
    "notes": "Please note the beach is the activation zone. "
   },

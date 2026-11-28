@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:03:56.817Z",
+ "generated": "2026-11-28T22:03:27.240Z",
  "parks": {
   "total": 1463,
   "activated": 475,
@@ -25,12 +25,36 @@
   ]
  },
  "totals": {
-  "activations": 1734,
-  "qsos": 40979,
+  "activations": 1736,
+  "qsos": 40993,
   "vk6Activators": 31,
-  "huntersChecked": 41
+  "huntersChecked": 40
  },
  "recent": [
+  {
+   "date": "2026-11-23",
+   "seen": "2026-11-29",
+   "call": "VK6MFP",
+   "ref": "AU-8941",
+   "qsos": 1,
+   "cw": 0,
+   "data": 1,
+   "phone": 0,
+   "park": "Dalyellup State Beach",
+   "late": true
+  },
+  {
+   "date": "2026-11-22",
+   "seen": "2026-11-29",
+   "call": "VK6MFP",
+   "ref": "AU-8941",
+   "qsos": 13,
+   "cw": 0,
+   "data": 9,
+   "phone": 4,
+   "park": "Dalyellup State Beach",
+   "late": true
+  },
   {
    "date": "2026-11-22",
    "seen": "2026-11-24",
@@ -190,7 +214,7 @@
    "park": "Ledge Point State Beach"
   }
  ],
- "monthCount": 18,
+ "monthCount": 20,
  "activatorsYear": [
   {
    "call": "VK6DS",
@@ -200,9 +224,9 @@
   },
   {
    "call": "VK6MFP",
-   "activations": 83,
+   "activations": 85,
    "parks": 52,
-   "qsos": 1876
+   "qsos": 1890
   },
   {
    "call": "VK6KN",
@@ -256,9 +280,9 @@
  "activatorsAll": [
   {
    "call": "VK6MFP",
-   "activations": 464,
+   "activations": 466,
    "parks": 196,
-   "qsos": 9291
+   "qsos": 9305
   },
   {
    "call": "VK6DS",
@@ -434,15 +458,15 @@
   "2023": 162,
   "2024": 484,
   "2025": 565,
-  "2026": 438
+  "2026": 440
  },
  "months": [
   {
    "month": "2026-11",
-   "activations": 18,
-   "parks": 12,
+   "activations": 20,
+   "parks": 13,
    "firstEver": 1,
-   "qsos": 694,
+   "qsos": 708,
    "top": {
     "call": "VK6KN",
     "activations": 9
