@@ -1,9 +1,9 @@
 {
  "VK6AAG": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 62,
-   "qsos": 131
+   "parks": 63,
+   "qsos": 132
   },
   "activator": {
    "activations": 3,
@@ -12,10 +12,10 @@
   }
  },
  "VK6AAX": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 561,
-   "qsos": 1040
+   "parks": 588,
+   "qsos": 1080
   },
   "activator": {
    "activations": 0,
@@ -24,10 +24,10 @@
   }
  },
  "VK6ADM": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 251,
-   "qsos": 407
+   "parks": 252,
+   "qsos": 408
   },
   "activator": {
    "activations": 0,
@@ -36,7 +36,7 @@
   }
  },
  "VK6AGT": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 19,
    "qsos": 20
@@ -48,7 +48,7 @@
   }
  },
  "VK6AJP": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 160,
    "qsos": 315
@@ -60,34 +60,34 @@
   }
  },
  "VK6ALE": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 246,
-   "qsos": 436
+   "parks": 251,
+   "qsos": 458
   },
   "activator": {
-   "activations": 92,
-   "parks": 62,
-   "qsos": 3689
+   "activations": 95,
+   "parks": 64,
+   "qsos": 3920
   }
  },
  "VK6ASK": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 309,
-   "qsos": 792
+   "parks": 342,
+   "qsos": 864
   },
   "activator": {
-   "activations": 53,
-   "parks": 46,
-   "qsos": 1141
+   "activations": 65,
+   "parks": 55,
+   "qsos": 1481
   }
  },
  "VK6BAD": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 284,
-   "qsos": 382
+   "parks": 291,
+   "qsos": 390
   },
   "activator": {
    "activations": 0,
@@ -96,7 +96,7 @@
   }
  },
  "VK6BP": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 11,
    "qsos": 14
@@ -108,7 +108,7 @@
   }
  },
  "VK6CAC": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 13,
    "qsos": 22
@@ -120,7 +120,7 @@
   }
  },
  "VK6CAN": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 5,
    "qsos": 6
@@ -132,10 +132,10 @@
   }
  },
  "VK6DEV": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 307,
-   "qsos": 492
+   "parks": 311,
+   "qsos": 497
   },
   "activator": {
    "activations": 28,
@@ -144,19 +144,19 @@
   }
  },
  "VK6DS": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 526,
-   "qsos": 1088
+   "parks": 527,
+   "qsos": 1089
   },
   "activator": {
-   "activations": 360,
-   "parks": 95,
-   "qsos": 9496
+   "activations": 365,
+   "parks": 96,
+   "qsos": 9741
   }
  },
  "VK6EK": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 304,
    "qsos": 579
@@ -168,7 +168,7 @@
   }
  },
  "VK6FA": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 70,
    "qsos": 98
@@ -180,7 +180,7 @@
   }
  },
  "VK6FN": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 31,
    "qsos": 33
@@ -192,7 +192,7 @@
   }
  },
  "VK6GUY": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 52,
    "qsos": 100
@@ -204,7 +204,7 @@
   }
  },
  "VK6HDY": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 49,
    "qsos": 55
@@ -216,7 +216,7 @@
   }
  },
  "VK6HOG": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 11,
    "qsos": 41
@@ -228,10 +228,10 @@
   }
  },
  "VK6HRC": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 73,
-   "qsos": 144
+   "parks": 78,
+   "qsos": 149
   },
   "activator": {
    "activations": 0,
@@ -240,10 +240,10 @@
   }
  },
  "VK6JK": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 705,
-   "qsos": 1411
+   "parks": 709,
+   "qsos": 1423
   },
   "activator": {
    "activations": 15,
@@ -252,10 +252,10 @@
   }
  },
  "VK6KB": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 6,
-   "qsos": 6
+   "parks": 8,
+   "qsos": 8
   },
   "activator": {
    "activations": 3,
@@ -264,19 +264,19 @@
   }
  },
  "VK6KN": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 155,
    "qsos": 387
   },
   "activator": {
-   "activations": 161,
+   "activations": 170,
    "parks": 39,
-   "qsos": 5726
+   "qsos": 5860
   }
  },
  "VK6LDX": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 38,
    "qsos": 41
@@ -288,10 +288,10 @@
   }
  },
  "VK6LK": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 592,
-   "qsos": 1948
+   "parks": 641,
+   "qsos": 2045
   },
   "activator": {
    "activations": 78,
@@ -300,19 +300,19 @@
   }
  },
  "VK6MFP": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 258,
-   "qsos": 567
+   "parks": 260,
+   "qsos": 570
   },
   "activator": {
-   "activations": 393,
+   "activations": 397,
    "parks": 197,
-   "qsos": 9257
+   "qsos": 9329
   }
  },
  "VK6MIL": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 19,
    "qsos": 22
@@ -324,7 +324,7 @@
   }
  },
  "VK6MMB": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 76,
    "qsos": 97
@@ -336,7 +336,7 @@
   }
  },
  "VK6MTF": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 7,
    "qsos": 8
@@ -348,7 +348,7 @@
   }
  },
  "VK6NDX": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 8,
    "qsos": 8
@@ -360,10 +360,10 @@
   }
  },
  "VK6NI": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 23,
-   "qsos": 24
+   "parks": 24,
+   "qsos": 25
   },
   "activator": {
    "activations": 0,
@@ -372,19 +372,19 @@
   }
  },
  "VK6NU": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 1098,
-   "qsos": 1842
+   "parks": 1147,
+   "qsos": 1931
   },
   "activator": {
-   "activations": 7,
-   "parks": 9,
-   "qsos": 121
+   "activations": 8,
+   "parks": 10,
+   "qsos": 132
   }
  },
  "VK6PAW": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 14,
    "qsos": 20
@@ -408,7 +408,7 @@
   }
  },
  "VK6PRF": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 17,
    "qsos": 22
@@ -420,7 +420,7 @@
   }
  },
  "VK6TEK": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 76,
    "qsos": 91
@@ -432,7 +432,7 @@
   }
  },
  "VK6THW": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 2,
    "qsos": 3
@@ -444,10 +444,10 @@
   }
  },
  "VK6WR": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 63,
-   "qsos": 82
+   "parks": 64,
+   "qsos": 83
   },
   "activator": {
    "activations": 3,
@@ -456,19 +456,19 @@
   }
  },
  "VK6WTF": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
-   "parks": 212,
-   "qsos": 467
+   "parks": 269,
+   "qsos": 598
   },
   "activator": {
-   "activations": 40,
-   "parks": 30,
-   "qsos": 931
+   "activations": 43,
+   "parks": 31,
+   "qsos": 1213
   }
  },
  "VK6XM": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 1,
    "qsos": 4
@@ -480,7 +480,7 @@
   }
  },
  "VK6XNP": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-11-29T22:03:33.178Z",
   "hunter": {
    "parks": 27,
    "qsos": 55

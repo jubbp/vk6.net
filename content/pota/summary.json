@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T22:03:27.240Z",
+ "generated": "2026-11-29T22:03:33.178Z",
  "parks": {
   "total": 1463,
   "activated": 475,
@@ -217,22 +217,22 @@
  "monthCount": 20,
  "activatorsYear": [
   {
-   "call": "VK6DS",
-   "activations": 87,
-   "parks": 30,
-   "qsos": 2123
-  },
-  {
    "call": "VK6MFP",
    "activations": 85,
    "parks": 52,
    "qsos": 1890
   },
   {
+   "call": "VK6DS",
+   "activations": 84,
+   "parks": 28,
+   "qsos": 1979
+  },
+  {
    "call": "VK6KN",
-   "activations": 65,
+   "activations": 64,
    "parks": 19,
-   "qsos": 2160
+   "qsos": 2152
   },
   {
    "call": "VK6ALE",
@@ -372,38 +372,38 @@
  "hunters": [
   {
    "call": "VK6NU",
-   "parks": 1098,
-   "qsos": 1842
+   "parks": 1147,
+   "qsos": 1931
   },
   {
    "call": "VK6JK",
-   "parks": 705,
-   "qsos": 1411
+   "parks": 709,
+   "qsos": 1423
   },
   {
    "call": "VK6LK",
-   "parks": 592,
-   "qsos": 1948
+   "parks": 641,
+   "qsos": 2045
   },
   {
    "call": "VK6AAX",
-   "parks": 561,
-   "qsos": 1040
+   "parks": 588,
+   "qsos": 1080
   },
   {
    "call": "VK6DS",
-   "parks": 526,
-   "qsos": 1088
+   "parks": 527,
+   "qsos": 1089
   },
   {
    "call": "VK6ASK",
-   "parks": 309,
-   "qsos": 792
+   "parks": 342,
+   "qsos": 864
   },
   {
    "call": "VK6DEV",
-   "parks": 307,
-   "qsos": 492
+   "parks": 311,
+   "qsos": 497
   },
   {
    "call": "VK6EK",
@@ -412,28 +412,28 @@
   },
   {
    "call": "VK6BAD",
-   "parks": 284,
-   "qsos": 382
-  },
-  {
-   "call": "VK6MFP",
-   "parks": 258,
-   "qsos": 567
-  },
-  {
-   "call": "VK6ADM",
-   "parks": 251,
-   "qsos": 407
-  },
-  {
-   "call": "VK6ALE",
-   "parks": 246,
-   "qsos": 436
+   "parks": 291,
+   "qsos": 390
   },
   {
    "call": "VK6WTF",
-   "parks": 212,
-   "qsos": 467
+   "parks": 269,
+   "qsos": 598
+  },
+  {
+   "call": "VK6MFP",
+   "parks": 260,
+   "qsos": 570
+  },
+  {
+   "call": "VK6ADM",
+   "parks": 252,
+   "qsos": 408
+  },
+  {
+   "call": "VK6ALE",
+   "parks": 251,
+   "qsos": 458
   },
   {
    "call": "VK6AJP",
