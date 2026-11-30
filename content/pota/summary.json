@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T22:03:33.178Z",
+ "generated": "2026-11-30T22:04:12.315Z",
  "parks": {
   "total": 1463,
   "activated": 475,
@@ -25,12 +25,24 @@
   ]
  },
  "totals": {
-  "activations": 1736,
-  "qsos": 40993,
+  "activations": 1737,
+  "qsos": 41015,
   "vk6Activators": 31,
   "huntersChecked": 40
  },
  "recent": [
+  {
+   "date": "2026-11-25",
+   "seen": "2026-12-01",
+   "call": "VK6MFP",
+   "ref": "AU-8941",
+   "qsos": 22,
+   "cw": 0,
+   "data": 14,
+   "phone": 8,
+   "park": "Dalyellup State Beach",
+   "late": true
+  },
   {
    "date": "2026-11-23",
    "seen": "2026-11-29",
@@ -66,7 +78,9 @@
    "phone": 10,
    "park": "City Beach State Beach",
    "late": false
-  },
+  }
+ ],
+ "month": [
   {
    "date": "2026-11-21",
    "seen": "2026-11-23",
@@ -76,11 +90,8 @@
    "cw": 0,
    "data": 62,
    "phone": 0,
-   "park": "Lake Joondalup Nature Reserve",
-   "late": false
-  }
- ],
- "month": [
+   "park": "Lake Joondalup Nature Reserve"
+  },
   {
    "date": "2026-11-15",
    "seen": "2026-11-18",
@@ -201,32 +212,21 @@
    "data": 12,
    "phone": 0,
    "park": "Wilbinga Nature Reserve"
-  },
-  {
-   "date": "2026-11-08",
-   "seen": "2026-11-11",
-   "call": "VK6MFP",
-   "ref": "AU-9683",
-   "qsos": 11,
-   "cw": 0,
-   "data": 9,
-   "phone": 2,
-   "park": "Ledge Point State Beach"
   }
  ],
- "monthCount": 20,
+ "monthCount": 21,
  "activatorsYear": [
-  {
-   "call": "VK6MFP",
-   "activations": 85,
-   "parks": 52,
-   "qsos": 1890
-  },
   {
    "call": "VK6DS",
    "activations": 84,
    "parks": 28,
    "qsos": 1979
+  },
+  {
+   "call": "VK6MFP",
+   "activations": 84,
+   "parks": 50,
+   "qsos": 1884
   },
   {
    "call": "VK6KN",
@@ -254,9 +254,9 @@
   },
   {
    "call": "VK6LK",
-   "activations": 28,
-   "parks": 24,
-   "qsos": 571
+   "activations": 27,
+   "parks": 23,
+   "qsos": 561
   },
   {
    "call": "VK6LDX",
@@ -280,9 +280,9 @@
  "activatorsAll": [
   {
    "call": "VK6MFP",
-   "activations": 466,
+   "activations": 467,
    "parks": 196,
-   "qsos": 9305
+   "qsos": 9327
   },
   {
    "call": "VK6DS",
@@ -458,15 +458,15 @@
   "2023": 162,
   "2024": 484,
   "2025": 565,
-  "2026": 440
+  "2026": 441
  },
  "months": [
   {
    "month": "2026-11",
-   "activations": 20,
+   "activations": 21,
    "parks": 13,
    "firstEver": 1,
-   "qsos": 708,
+   "qsos": 730,
    "top": {
     "call": "VK6KN",
     "activations": 9
