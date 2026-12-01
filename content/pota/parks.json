@@ -1,5 +1,5 @@
 {
- "fetched": "2026-11-30T22:04:12.315Z",
+ "fetched": "2026-12-01T22:05:30.333Z",
  "parks": [
   {
    "reference": "AU-0003",
@@ -593,9 +593,9 @@
    "longitude": 115.285,
    "grid": "OF76pb",
    "locationDesc": "AU-WA",
-   "attempts": 1,
-   "activations": 1,
-   "qsos": 15,
+   "attempts": 2,
+   "activations": 2,
+   "qsos": 28,
    "website": null,
    "notes": null
   },
@@ -2283,9 +2283,9 @@
    "longitude": 115.504,
    "grid": "OF76sb",
    "locationDesc": "AU-WA",
-   "attempts": 0,
-   "activations": 0,
-   "qsos": 0,
+   "attempts": 1,
+   "activations": 1,
+   "qsos": 18,
    "website": "https://www.wa.gov.au/system/files/2022-12/DFA_map3_Bunbury_Nannup_2022-11-03_0.pdf",
    "notes": "on the McCorkill forest block"
   },
@@ -13320,9 +13320,9 @@
    "longitude": 115.334,
    "grid": "OF76qb",
    "locationDesc": "AU-WA",
-   "attempts": 2,
-   "activations": 1,
-   "qsos": 14,
+   "attempts": 3,
+   "activations": 2,
+   "qsos": 28,
    "website": "https://www.wa.gov.au/system/files/2022-12/DFA_map3_Bunbury_Nannup_2022-11-03_0.pdf",
    "notes": "On the Mowen Forest block"
   },

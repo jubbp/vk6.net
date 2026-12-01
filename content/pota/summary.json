@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-30T22:04:12.315Z",
+ "generated": "2026-12-01T22:05:30.333Z",
  "parks": {
   "total": 1463,
-  "activated": 475,
-  "never": 988,
+  "activated": 476,
+  "never": 987,
   "nearPerthNever": 45,
   "nearPerthExamples": [
    {
@@ -25,12 +25,48 @@
   ]
  },
  "totals": {
-  "activations": 1737,
-  "qsos": 41015,
+  "activations": 1740,
+  "qsos": 41060,
   "vk6Activators": 31,
   "huntersChecked": 40
  },
  "recent": [
+  {
+   "date": "2026-11-30",
+   "seen": "2026-12-02",
+   "call": "VK6LK",
+   "ref": "AU-0506",
+   "qsos": 18,
+   "cw": 0,
+   "data": 18,
+   "phone": 0,
+   "park": "McCorkill State Forest",
+   "late": false
+  },
+  {
+   "date": "2026-11-30",
+   "seen": "2026-12-02",
+   "call": "VK6LK",
+   "ref": "AU-7032",
+   "qsos": 14,
+   "cw": 0,
+   "data": 14,
+   "phone": 0,
+   "park": "Blackwood State Forest",
+   "late": false
+  },
+  {
+   "date": "2026-11-30",
+   "seen": "2026-12-02",
+   "call": "VK6LK",
+   "ref": "AU-0048",
+   "qsos": 13,
+   "cw": 0,
+   "data": 13,
+   "phone": 0,
+   "park": "Rapids Conservation Park",
+   "late": false
+  },
   {
    "date": "2026-11-25",
    "seen": "2026-12-01",
@@ -66,7 +102,9 @@
    "phone": 4,
    "park": "Dalyellup State Beach",
    "late": true
-  },
+  }
+ ],
+ "month": [
   {
    "date": "2026-11-22",
    "seen": "2026-11-24",
@@ -76,11 +114,8 @@
    "cw": 0,
    "data": 0,
    "phone": 10,
-   "park": "City Beach State Beach",
-   "late": false
-  }
- ],
- "month": [
+   "park": "City Beach State Beach"
+  },
   {
    "date": "2026-11-21",
    "seen": "2026-11-23",
@@ -201,20 +236,9 @@
    "data": 0,
    "phone": 10,
    "park": "Swan National Wild and Scenic River"
-  },
-  {
-   "date": "2026-11-08",
-   "seen": "2026-11-09",
-   "call": "VK6WTF",
-   "ref": "AU-11414",
-   "qsos": 12,
-   "cw": 0,
-   "data": 12,
-   "phone": 0,
-   "park": "Wilbinga Nature Reserve"
   }
  ],
- "monthCount": 21,
+ "monthCount": 24,
  "activatorsYear": [
   {
    "call": "VK6DS",
@@ -224,9 +248,9 @@
   },
   {
    "call": "VK6MFP",
-   "activations": 84,
+   "activations": 83,
    "parks": 50,
-   "qsos": 1884
+   "qsos": 1873
   },
   {
    "call": "VK6KN",
@@ -254,9 +278,9 @@
   },
   {
    "call": "VK6LK",
-   "activations": 27,
-   "parks": 23,
-   "qsos": 561
+   "activations": 30,
+   "parks": 26,
+   "qsos": 606
   },
   {
    "call": "VK6LDX",
@@ -304,9 +328,9 @@
   },
   {
    "call": "VK6LK",
-   "activations": 81,
-   "parks": 65,
-   "qsos": 1725
+   "activations": 84,
+   "parks": 68,
+   "qsos": 1770
   },
   {
    "call": "VK6ASK",
@@ -458,15 +482,15 @@
   "2023": 162,
   "2024": 484,
   "2025": 565,
-  "2026": 441
+  "2026": 444
  },
  "months": [
   {
    "month": "2026-11",
-   "activations": 21,
-   "parks": 13,
-   "firstEver": 1,
-   "qsos": 730,
+   "activations": 24,
+   "parks": 16,
+   "firstEver": 2,
+   "qsos": 775,
    "top": {
     "call": "VK6KN",
     "activations": 9

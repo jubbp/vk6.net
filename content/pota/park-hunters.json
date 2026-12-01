@@ -204,10 +204,10 @@
  ],
  "AU-0048": [
   "VK3PF",
-  "VK5LA",
   "JF7RJM",
-  "VK2IO",
-  "VK3CLD"
+  "VK5LA",
+  "BG5JKZ",
+  "JH7DFZ"
  ],
  "AU-0056": [
   "VK5PAS",
@@ -2057,10 +2057,10 @@
  ],
  "AU-7032": [
   "VK6JK",
-  "AD8J",
+  "JF7RJM",
+  "ZL1BW",
   "JA1AKL",
-  "VK6NU",
-  "ZL1BW"
+  "JA1VVH"
  ],
  "AU-7034": [
   "VK1OZ",
@@ -3278,5 +3278,12 @@
   "JL1IHF",
   "JM1LIK",
   "JN1BPR"
+ ],
+ "AU-0506": [
+  "JF7RJM",
+  "VK2USH",
+  "VK3DRN",
+  "VK3PF",
+  "VK1AO"
  ]
 }

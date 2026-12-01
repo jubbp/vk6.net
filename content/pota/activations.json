@@ -1891,10 +1891,23 @@
   }
  },
  "AU-0048": {
-  "activations": 1,
-  "attempts": 1,
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "activations": 2,
+  "attempts": 2,
+  "fetched": "2026-12-01T22:05:30.333Z",
+  "seen": {
+   "20230901|VK1AO": "2023-09-01",
+   "20261130|VK6LK": "2026-12-02"
+  },
   "history": [
+   {
+    "activeCallsign": "VK6LK",
+    "qso_date": "20261130",
+    "totalQSOs": 13,
+    "qsosCW": 0,
+    "qsosDATA": 13,
+    "qsosPHONE": 0,
+    "locationDesc": "AU-WA"
+   },
    {
     "activeCallsign": "VK1AO",
     "qso_date": "20230901",
@@ -1904,10 +1917,7 @@
     "qsosPHONE": 15,
     "locationDesc": "AU-WA"
    }
-  ],
-  "seen": {
-   "20230901|VK1AO": "2023-09-01"
-  }
+  ]
  },
  "AU-0056": {
   "activations": 1,
@@ -14952,10 +14962,24 @@
   }
  },
  "AU-7032": {
-  "activations": 1,
-  "attempts": 2,
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "activations": 2,
+  "attempts": 3,
+  "fetched": "2026-12-01T22:05:30.333Z",
+  "seen": {
+   "20251231|VK6AJP": "2025-12-31",
+   "20251230|VK6AJP": "2025-12-30",
+   "20261130|VK6LK": "2026-12-02"
+  },
   "history": [
+   {
+    "activeCallsign": "VK6LK",
+    "qso_date": "20261130",
+    "totalQSOs": 14,
+    "qsosCW": 0,
+    "qsosDATA": 14,
+    "qsosPHONE": 0,
+    "locationDesc": "AU-WA"
+   },
    {
     "activeCallsign": "VK6AJP",
     "qso_date": "20251231",
@@ -14974,11 +14998,7 @@
     "qsosPHONE": 0,
     "locationDesc": "AU-WA"
    }
-  ],
-  "seen": {
-   "20251231|VK6AJP": "2025-12-31",
-   "20251230|VK6AJP": "2025-12-30"
-  }
+  ]
  },
  "AU-7034": {
   "activations": 1,
@@ -21640,6 +21660,25 @@
     "qsosCW": 0,
     "qsosDATA": 14,
     "qsosPHONE": 5,
+    "locationDesc": "AU-WA"
+   }
+  ]
+ },
+ "AU-0506": {
+  "activations": 1,
+  "attempts": 1,
+  "fetched": "2026-12-01T22:05:30.333Z",
+  "seen": {
+   "20261130|VK6LK": "2026-12-02"
+  },
+  "history": [
+   {
+    "activeCallsign": "VK6LK",
+    "qso_date": "20261130",
+    "totalQSOs": 18,
+    "qsosCW": 0,
+    "qsosDATA": 18,
+    "qsosPHONE": 0,
     "locationDesc": "AU-WA"
    }
   ]
