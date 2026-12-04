@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T22:03:57.878Z",
+ "generated": "2026-12-04T22:03:30.449Z",
  "parks": {
   "total": 1463,
   "activated": 476,
@@ -25,12 +25,24 @@
   ]
  },
  "totals": {
-  "activations": 1740,
-  "qsos": 41060,
+  "activations": 1741,
+  "qsos": 41109,
   "vk6Activators": 31,
   "huntersChecked": 40
  },
  "recent": [
+  {
+   "date": "2026-12-03",
+   "seen": "2026-12-05",
+   "call": "VK6MFP",
+   "ref": "AU-9923",
+   "qsos": 49,
+   "cw": 0,
+   "data": 30,
+   "phone": 19,
+   "park": "Mettams Pool State Beach",
+   "late": false
+  },
   {
    "date": "2026-11-30",
    "seen": "2026-12-02",
@@ -238,7 +250,7 @@
    "park": "Swan National Wild and Scenic River"
   }
  ],
- "monthCount": 24,
+ "monthCount": 25,
  "activatorsYear": [
   {
    "call": "VK6DS",
@@ -248,9 +260,9 @@
   },
   {
    "call": "VK6MFP",
-   "activations": 81,
-   "parks": 48,
-   "qsos": 1812
+   "activations": 79,
+   "parks": 47,
+   "qsos": 1831
   },
   {
    "call": "VK6KN",
@@ -304,9 +316,9 @@
  "activatorsAll": [
   {
    "call": "VK6MFP",
-   "activations": 467,
+   "activations": 468,
    "parks": 196,
-   "qsos": 9327
+   "qsos": 9376
   },
   {
    "call": "VK6DS",
@@ -482,9 +494,20 @@
   "2023": 162,
   "2024": 484,
   "2025": 565,
-  "2026": 444
+  "2026": 445
  },
  "months": [
+  {
+   "month": "2026-12",
+   "activations": 1,
+   "parks": 1,
+   "firstEver": 0,
+   "qsos": 49,
+   "top": {
+    "call": "VK6MFP",
+    "activations": 1
+   }
+  },
   {
    "month": "2026-11",
    "activations": 24,
@@ -736,17 +759,6 @@
    "top": {
     "call": "VK6DS",
     "activations": 11
-   }
-  },
-  {
-   "month": "2024-12",
-   "activations": 46,
-   "parks": 30,
-   "firstEver": 14,
-   "qsos": 1356,
-   "top": {
-    "call": "VK6DS",
-    "activations": 15
    }
   }
  ]

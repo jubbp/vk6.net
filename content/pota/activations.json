@@ -18524,10 +18524,23 @@
   }
  },
  "AU-9923": {
-  "activations": 1,
-  "attempts": 1,
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "activations": 2,
+  "attempts": 2,
+  "fetched": "2026-12-04T22:03:30.449Z",
+  "seen": {
+   "20250701|VK6MFP": "2025-07-01",
+   "20261203|VK6MFP": "2026-12-05"
+  },
   "history": [
+   {
+    "activeCallsign": "VK6MFP",
+    "qso_date": "20261203",
+    "totalQSOs": 49,
+    "qsosCW": 0,
+    "qsosDATA": 30,
+    "qsosPHONE": 19,
+    "locationDesc": "AU-WA"
+   },
    {
     "activeCallsign": "VK6MFP",
     "qso_date": "20250701",
@@ -18537,10 +18550,7 @@
     "qsosPHONE": 16,
     "locationDesc": "AU-WA"
    }
-  ],
-  "seen": {
-   "20250701|VK6MFP": "2025-07-01"
-  }
+  ]
  },
  "AU-9925": {
   "activations": 1,
