@@ -1,0 +1,520 @@
+---
+permalink: /production/index.html
+eleventyExcludeFromCollections: true
+---
+{% raw %}<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>NewsWest Production</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Club palette, as on vk6.net and the producer guides. */
+    :root {
+      --ink: #1a1a1a; --muted: #5c5c5c; --panel: #111111;
+      --amber: #e8891c; --amber-dark: #a35a00; --yellow: #f2c200;
+      --page: #f4f1ec; --card: #ffffff; --tint: #fdf6ea; --rule: #e2d6c3;
+      --ok: #1a7d1a; --err: #b3261e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--page); color: var(--ink);
+      font: 15px/1.45 "Source Sans 3", Arial, sans-serif;
+    }
+    .brand { background: var(--panel); color: #fff; padding: 18px 16px 16px; }
+    .brand-inner, main { max-width: 680px; margin: 0 auto; }
+    .brand .club { color: var(--amber); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .brand h1 { font: 700 26px/1.15 "Inter Tight", Arial, sans-serif; margin: 4px 0 0; }
+    .brand h1 span { color: var(--yellow); font-weight: 600; }
+    main { padding: 16px 16px 90px; }
+
+    .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px 18px; margin-top: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .card > h2 { display: flex; align-items: center; gap: 10px; font: 700 18px/1.2 "Inter Tight", Arial, sans-serif; margin: 0 0 6px; }
+    .step { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%;
+            background: var(--amber); color: var(--panel); font: 700 15px "Source Sans 3", Arial, sans-serif; flex-shrink: 0; }
+    .card-intro { color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+
+    label { display: block; font-size: 14px; font-weight: 600; margin-top: 12px; }
+    input[type=text], input[type=date], input[type=password], textarea, select {
+      width: 100%; padding: 8px 10px; font: inherit; font-size: 15px; margin-top: 4px;
+      border: 1px solid #cfc6b8; border-radius: 6px; background: #fff; color: var(--ink);
+    }
+    input:focus, textarea:focus, select:focus { outline: 2px solid var(--amber); outline-offset: 0; border-color: var(--amber); }
+    textarea { min-height: 56px; resize: vertical; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+
+    button {
+      margin-top: 12px; padding: 9px 16px; font: inherit; font-size: 15px; font-weight: 600; border-radius: 6px;
+      border: 1px solid #b9ae9e; background: #fff; color: var(--ink); cursor: pointer;
+    }
+    button:hover { background: var(--tint); }
+    button.primary { background: var(--amber); border-color: var(--amber); color: var(--panel); }
+    button.primary:hover { background: #d97a0f; }
+    button:disabled { opacity: 0.45; cursor: default; }
+
+    .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* Show notes */
+    .item-row { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin-top: 8px; background: #fff;
+                display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .item-row .text b { display: block; }
+    .item-row .text span { color: var(--muted); }
+    .item-actions { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .move-btn { margin-top: 0; padding: 2px 8px; font-size: 13px; line-height: 1.3; font-weight: 400; }
+    .remove-btn { margin-top: 0; background: none; border: none; color: var(--err); font-size: 17px; padding: 0 6px; }
+    .remove-btn:hover { background: none; }
+    .empty { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+    .add-box { background: var(--tint); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px 14px; margin-top: 14px; }
+    .add-box > .add-title { font-weight: 700; font-size: 14px; color: var(--amber-dark); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kind-choice { display: flex; gap: 20px; margin-top: 8px; }
+    .kind-choice label { display: inline-flex; align-items: center; gap: 6px; margin-top: 0; font-weight: 400; cursor: pointer; }
+    .kind-choice input { accent-color: var(--amber); }
+
+    /* Audio */
+    .audio-status { display: inline-block; font-size: 14px; padding: 3px 10px; border-radius: 999px; background: #eee; color: var(--muted); }
+    .audio-status.live { background: #e3f1e2; color: var(--ok); }
+    .audio-status.waiting { background: #fff2cc; color: #7a5a00; }
+    .published-as { margin-top: 12px; font-size: 14px; }
+    .published-as code { font: 700 15px "SFMono-Regular", Menlo, Consolas, monospace; background: var(--tint); border: 1px solid var(--rule); padding: 2px 8px; border-radius: 5px; }
+    input[type=file] { margin-top: 6px; font: inherit; font-size: 14px; }
+    .file-note { margin-top: 6px; font-size: 14px; padding: 8px 10px; border-radius: 6px; display: none; }
+    .file-note.show { display: block; }
+    .file-note.rename { background: #fff2cc; color: #5c4400; }
+    .file-note.match { background: #e3f1e2; color: var(--ok); }
+    .file-note.bad { background: #fbe4e2; color: var(--err); }
+
+    /* Messages stay in view whichever button was pressed. */
+    #status { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px; font-size: 15px; background: var(--panel); color: #fff;
+              text-align: center; box-shadow: 0 -2px 8px rgba(0,0,0,0.15); }
+    #status:empty { display: none; }
+    #status.ok { color: #9be39b; }
+    #status.err { color: #ffb4ab; }
+    #status.busy { color: var(--yellow); }
+    /* Sign-in gate */
+    .gate { text-align: center; padding: 28px 18px 30px; }
+    .gate p { margin: 6px 0 0; color: var(--muted); }
+    #signinButton { display: inline-block; margin-top: 18px; min-height: 44px; }
+    .gate .gate-msg { margin-top: 14px; color: var(--err); }
+    .gate .gate-msg:empty { display: none; }
+    .whoami { margin-top: 12px; font-size: 14px; color: var(--muted); }
+    .whoami b { color: var(--ink); }
+    .link-btn { margin: 0 0 0 6px; padding: 0; border: none; background: none; color: var(--amber-dark); font-size: 14px; text-decoration: underline; }
+    .link-btn:hover { background: none; }
+  </style>
+</head>
+<body>
+  <header class="brand">
+    <div class="brand-inner">
+      <div class="club">WA Amateur Radio News Inc · VK6ARN</div>
+      <h1>NewsWest <span>Show Notes &amp; Audio</span></h1>
+    </div>
+  </header>
+
+  <main id="gate">
+    <section class="card gate">
+      <h2 style="justify-content:center">Producers' sign-in</h2>
+      <p>Sign in with your producer Google account to add show notes and upload the episode.</p>
+      <div id="signinButton"></div>
+      <div class="gate-msg" id="gateMsg"></div>
+      <noscript><p>This page needs JavaScript.</p></noscript>
+    </section>
+  </main>
+
+  <main id="app" hidden>
+    <section class="card">
+      <h2><span class="step">1</span> Episode</h2>
+      <div class="two-col">
+        <div>
+          <label for="episodeDate">Episode date</label>
+          <input type="date" id="episodeDate">
+          <div class="hint">Defaults to the coming Sunday.</div>
+        </div>
+        <div>
+          <label for="producerSelect">Producer</label>
+          <select id="producerSelect"><option value="">Choose…</option></select>
+          <div class="hint" id="producerHint">Credited in the podcast description.</div>
+        </div>
+      </div>
+      <div class="whoami">Signed in as <b id="whoEmail"></b> <button class="link-btn" onclick="signOut()">Sign out</button></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span> Show notes</h2>
+      <p class="card-intro">What's in this episode, in running order. These become the description in podcast apps.</p>
+      <div id="itemList"></div>
+
+      <div class="add-box">
+        <div class="add-title">Add an item</div>
+        <div class="kind-choice" role="radiogroup" aria-label="Item type">
+          <label><input type="radio" name="itemKind" value="regular" checked onchange="setItemKind()"> Regular segment</label>
+          <label><input type="radio" name="itemKind" value="oneoff" onchange="setItemKind()"> One-off item</label>
+        </div>
+        <div id="regularFields">
+          <label for="segmentSelect">Segment</label>
+          <select id="segmentSelect"></select>
+        </div>
+        <div id="oneOffFields" hidden>
+          <label for="oneOffName">Name / contributor (required)</label>
+          <input type="text" id="oneOffName" aria-required="true" placeholder="e.g. Guest interview — Jane VK6ABC">
+        </div>
+        <label for="itemTopic">Topic / headline (required)</label>
+        <input type="text" id="itemTopic" required aria-required="true" placeholder="e.g. New band plan changes for 70cm">
+        <label for="itemDetail">Detail (optional)</label>
+        <textarea id="itemDetail" placeholder="A sentence or two of extra detail"></textarea>
+        <button onclick="addItem()">Add item</button>
+      </div>
+
+      <button onclick="save()">Save show notes only</button>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">3</span> Audio</h2>
+      <div id="audioStatus" class="audio-status">Checking this date…</div>
+      <div class="published-as">Published as <code id="fileName"></code></div>
+      <label for="audioFile">Finished MP3</label>
+      <input type="file" id="audioFile" accept=".mp3,audio/mpeg">
+      <div id="audioInfo" class="file-note"></div>
+      <button class="primary" id="uploadBtn" onclick="uploadAudio()">Save notes and upload audio</button>
+      <div class="hint">Saves your show notes first, then uploads. Live on audio.vk6.net within 15 minutes.</div>
+    </section>
+  </main>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <script>
+    // --- Setup -------------------------------------------------------------
+    // The Newswest Publisher Apps Script web app (doPost in ShowNotesWebApp.gs).
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyXruhcHnYLlAyTTfixSt5GHOv8rrpQtYIEiY2rSxwoVM_5JvQfT-ASb-Ub5VWYb9CE2Q/exec';
+    // OAuth client ID of the "NewsWest producers page" web client (vk6arn-audio
+    // project). Same value as CONFIG.GOOGLE_CLIENT_ID in Code.gs. Not a secret.
+    const GOOGLE_CLIENT_ID = '793330235325-b6l36bcb7o158nba8spalua0ovur4u0a.apps.googleusercontent.com';
+    // Base64 makes the upload a third bigger, and Apps Script takes about 50 MB per request.
+    const MAX_AUDIO_MB = 35;
+    const PRODUCER_KEY = 'newswestProducerName';
+
+    let idToken = null;   // Google ID token, kept in memory only (lasts an hour)
+    let started = false;
+    let items = [];
+
+    // --- Sign-in -----------------------------------------------------------
+    // "Sign in with Google" always shows an account chooser, so being signed in
+    // to several Google accounts doesn't matter. The token goes with every
+    // request, and the Apps Script checks it and the producers list.
+    function initSignIn() {
+      if (!GOOGLE_CLIENT_ID) { gateMessage('Sign-in isn\'t set up yet. Contact Phillip.'); return; }
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: function (resp) { idToken = resp.credential; startApp(); },
+        auto_select: true,          // returning producers go straight in
+        cancel_on_tap_outside: false,
+        itp_support: true,
+        use_fedcm_for_prompt: true,
+      });
+      google.accounts.id.renderButton(document.getElementById('signinButton'),
+        { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' });
+      google.accounts.id.prompt();
+    }
+
+    function gateMessage(msg) { document.getElementById('gateMsg').textContent = msg || ''; }
+
+    function showGate(msg) {
+      idToken = null;
+      document.getElementById('app').hidden = true;
+      document.getElementById('gate').hidden = false;
+      gateMessage(msg);
+      setStatus('');
+    }
+
+    function signOut() {
+      if (window.google && google.accounts) google.accounts.id.disableAutoSelect();
+      showGate('Signed out.');
+    }
+
+    // Calls a function in the Apps Script. No Google cookies are sent
+    // (credentials: 'omit'), so the multi-account "/u/N/" problem can't happen.
+    function server(fn) {
+      const args = Array.prototype.slice.call(arguments, 1);
+      return fetch(API_URL, {
+        method: 'POST', credentials: 'omit', redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ fn: fn, args: args, idToken: idToken }),
+      })
+        .catch(function () { throw new Error('Couldn\'t reach the server. Check your internet connection and try again.'); })
+        .then(function (r) {
+          if (!r.ok) throw new Error('The server replied ' + r.status + '. Try again, or contact Phillip.');
+          return r.json();
+        })
+        .then(function (d) {
+          if (d && d.ok) return d.result;
+          const msg = d && d.error ? d.error : 'No reply from the server.';
+          if (/^Please sign in again/.test(msg)) showGate('Your sign-in has expired. Please sign in again.');
+          throw new Error(msg);
+        });
+    }
+
+    function startApp() {
+      gateMessage('Checking your account…');
+      server('whoAmI').then(function (me) {
+        document.getElementById('gate').hidden = true;
+        document.getElementById('app').hidden = false;
+        document.getElementById('whoEmail').textContent = me.email;
+        if (!started) {
+          started = true;
+          fillSelect('segmentSelect', me.contributors);
+          fillSelect('producerSelect', me.producers);
+          document.getElementById('episodeDate').value = sessionDate() || nextSundayISO();
+          updateFileName();
+        }
+        defaultProducer = me.producer || '';
+        loadEpisodeProducer();
+        loadExisting();
+        refreshAudioStatus();
+      }).catch(function (err) {
+        if (!/^Please sign in again/.test(err.message)) showGate(err.message);
+        if (window.google && google.accounts) google.accounts.id.disableAutoSelect();
+      });
+    }
+
+    function fillSelect(id, values) {
+      const sel = document.getElementById(id);
+      (values || []).forEach(function (v) {
+        const opt = document.createElement('option');
+        opt.value = v; opt.textContent = v;
+        sel.appendChild(opt);
+      });
+    }
+
+    // --- Episode -----------------------------------------------------------
+    // NewsWest goes to air on Sundays: default to today if it's Sunday in
+    // Perth, otherwise the coming Sunday. Any date can still be picked.
+    function nextSundayISO() {
+      const perthToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Perth' }).format(new Date());
+      const p = perthToday.split('-').map(Number);
+      const d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+      d.setUTCDate(d.getUTCDate() + (7 - d.getUTCDay()) % 7);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function toDateKey(isoDate) { return isoDate.replace(/-/g, ''); }
+    function currentDateKey() { return toDateKey(document.getElementById('episodeDate').value); }
+
+    function targetFileName() {
+      const iso = document.getElementById('episodeDate').value;
+      return iso ? toDateKey(iso) + '.newswest.mp3' : '';
+    }
+
+    function updateFileName() {
+      document.getElementById('fileName').textContent = targetFileName() || '—';
+      describeAudioFile();
+    }
+
+    // A refresh keeps the date being worked on (per tab); a new visit starts at the coming Sunday.
+    function sessionDate() {
+      try { return sessionStorage.getItem('newswestEpisodeDate') || ''; } catch (e) { return ''; }
+    }
+
+    // Producer: the one already recorded for this date wins; then the last one
+    // used on this device; then the signed-in producer.
+    let defaultProducer = '';
+    function selectedProducer() { return document.getElementById('producerSelect').value; }
+    function setProducer(name) {
+      const sel = document.getElementById('producerSelect');
+      if (name && Array.from(sel.options).some(function (o) { return o.value === name; })) { sel.value = name; return true; }
+      return false;
+    }
+    function storedProducer() {
+      try { return localStorage.getItem(PRODUCER_KEY) || ''; } catch (e) { return ''; }
+    }
+    function rememberProducer(name) {
+      try { localStorage.setItem(PRODUCER_KEY, name); } catch (e) { /* storage blocked */ }
+    }
+
+    function loadEpisodeProducer() {
+      const hint = document.getElementById('producerHint');
+      server('getEpisodeProducer', currentDateKey()).then(function (name) {
+        document.getElementById('producerSelect').value = '';
+        setProducer(name) || setProducer(storedProducer()) || setProducer(defaultProducer);
+        hint.textContent = (name ? 'Recorded for this episode. ' : '') + 'Credited in the podcast description.';
+      }).catch(function () { /* the save will ask for a producer */ });
+    }
+
+    document.getElementById('episodeDate').addEventListener('change', function () {
+      try { sessionStorage.setItem('newswestEpisodeDate', document.getElementById('episodeDate').value); } catch (e) { /* storage blocked */ }
+      updateFileName();
+      loadExisting();
+      loadEpisodeProducer();
+      refreshAudioStatus();
+    });
+    document.getElementById('episodeDate').addEventListener('input', updateFileName);
+    document.getElementById('audioFile').addEventListener('change', describeAudioFile);
+
+    // --- Audio -------------------------------------------------------------
+    function refreshAudioStatus() {
+      const el = document.getElementById('audioStatus');
+      const show = function (text, cls) { el.textContent = text; el.className = 'audio-status' + (cls ? ' ' + cls : ''); };
+      if (!document.getElementById('episodeDate').value) { show(''); return; }
+      show('Checking this date…');
+      server('getEpisodeStatus', currentDateKey()).then(function (st) {
+        if (st.published === 'current') show('Live on audio.vk6.net', 'live');
+        else if (st.published === 'archived') show('Published (now in the archive)', 'live');
+        else if (st.waiting) show('Waiting to publish (within 15 minutes). Uploading again replaces it.', 'waiting');
+        else if (st.waitingOther.length) show('Another episode (' + st.waitingOther.join(', ') + ') is waiting to publish. Uploads open again once it has gone out.', 'waiting');
+        else show('No audio uploaded for this date yet');
+      }).catch(function () { show(''); });
+    }
+
+    // Tells the producer what will happen to the file they picked, including
+    // when it will be renamed to the episode's published name.
+    function describeAudioFile() {
+      const f = document.getElementById('audioFile').files[0];
+      const el = document.getElementById('audioInfo');
+      const note = function (text, cls) { el.textContent = text; el.className = 'file-note' + (text ? ' show ' + cls : ''); };
+      if (!f) { note(''); return; }
+      const mb = (f.size / 1048576).toFixed(1);
+      const target = targetFileName();
+      if (!/\.mp3$/i.test(f.name)) { note(f.name + ' isn\'t an MP3. Export the episode as MP3 and choose that.', 'bad'); return; }
+      if (f.size > MAX_AUDIO_MB * 1048576) { note(f.name + ' is ' + mb + ' MB, over the ' + MAX_AUDIO_MB + ' MB limit. Contact Phillip.', 'bad'); return; }
+      if (f.name.toLowerCase() === target) note(f.name + ' (' + mb + ' MB). The name already matches.', 'match');
+      else note('Your file "' + f.name + '" (' + mb + ' MB) will be renamed to ' + target + ' when it\'s uploaded.', 'rename');
+    }
+
+    function uploadAudio() {
+      const dateKey = currentDateKey();
+      const f = document.getElementById('audioFile').files[0];
+      const producer = selectedProducer();
+      if (!producer) { setStatus('Choose the producer first (section 1).', 'err'); document.getElementById('producerSelect').focus(); return; }
+      if (!f) { setStatus('Choose the finished MP3 first.', 'err'); return; }
+      if (!/\.mp3$/i.test(f.name)) { setStatus('Choose an MP3 file.', 'err'); return; }
+      if (f.size > MAX_AUDIO_MB * 1048576) { setStatus('That file is over ' + MAX_AUDIO_MB + ' MB. Contact Phillip.', 'err'); return; }
+
+      const btn = document.getElementById('uploadBtn');
+      btn.disabled = true;
+      const finish = function (msg, cls) { btn.disabled = false; setStatus(msg, cls); refreshAudioStatus(); };
+
+      const sendAudio = function () {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const base64 = String(reader.result).split(',')[1];
+          setStatus('Uploading ' + (f.size / 1048576).toFixed(1) + ' MB… this can take a minute on a slow connection. Keep this page open.', 'busy');
+          server('uploadEpisodeAudio', dateKey, base64, producer).then(function (result) {
+            rememberProducer(producer);
+            document.getElementById('audioFile').value = '';
+            describeAudioFile();
+            finish('Uploaded ' + result.name + ' (' + result.sizeMb + ' MB)' + (result.replaced ? ', replacing the earlier upload' : '') +
+              '. It will be live on audio.vk6.net within 15 minutes.', 'ok');
+          }).catch(function (err) { finish('Upload failed: ' + err.message, 'err'); });
+        };
+        reader.onerror = function () { finish('Couldn\'t read that file. Try choosing it again.', 'err'); };
+        reader.readAsDataURL(f);
+      };
+
+      // Notes go in first so the episode publishes with them. An empty list
+      // is skipped, so uploading never wipes notes saved earlier.
+      if (items.length === 0) { sendAudio(); return; }
+      setStatus('Saving show notes…', 'busy');
+      server('saveItems', dateKey, items, producer)
+        .then(function () { rememberProducer(producer); sendAudio(); })
+        .catch(function (err) { finish('Show notes not saved, so the audio wasn\'t uploaded: ' + err.message, 'err'); });
+    }
+
+    // --- Show notes --------------------------------------------------------
+    function loadExisting() {
+      setStatus('Loading existing notes for this date…', 'busy');
+      server('getExistingItems', currentDateKey()).then(function (existing) {
+        items = existing || [];
+        renderItems();
+        setStatus(items.length ? 'Loaded ' + items.length + ' saved item(s) for this date.' : 'No items saved yet for this date.', 'ok');
+      }).catch(function (err) { setStatus('Could not load existing items: ' + err.message, 'err'); });
+    }
+
+    function itemKind() { return document.querySelector('input[name="itemKind"]:checked').value; }
+
+    function setItemKind() {
+      const oneOff = itemKind() === 'oneoff';
+      document.getElementById('regularFields').hidden = oneOff;
+      document.getElementById('oneOffFields').hidden = !oneOff;
+      document.getElementById('itemTopic').placeholder = oneOff
+        ? 'e.g. Interview about the new repeater project'
+        : 'e.g. New band plan changes for 70cm';
+      (oneOff ? document.getElementById('oneOffName') : document.getElementById('segmentSelect')).focus();
+    }
+
+    function addItem() {
+      const oneOff = itemKind() === 'oneoff';
+      const segment = oneOff ? document.getElementById('oneOffName').value.trim() : document.getElementById('segmentSelect').value;
+      const topic = document.getElementById('itemTopic').value.trim();
+      const detail = document.getElementById('itemDetail').value.trim();
+      if (oneOff && !segment) { setStatus('Add a name or contributor for the one-off item.', 'err'); return; }
+      if (!topic) { setStatus('Add a topic/headline before adding the item.', 'err'); return; }
+      items.push({ segment: segment, topic: topic, detail: detail, isOneOff: oneOff });
+      document.getElementById('oneOffName').value = '';
+      document.getElementById('itemTopic').value = '';
+      document.getElementById('itemDetail').value = '';
+      renderItems();
+      setStatus('Added. Save when you\'re done.', 'busy');
+    }
+
+    function removeItem(index) { items.splice(index, 1); renderItems(); }
+
+    // Items are saved, and shown in podcast apps, in this order: the running order.
+    function moveItem(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= items.length) return;
+      const moved = items.splice(index, 1)[0];
+      items.splice(target, 0, moved);
+      renderItems();
+      setStatus('Order changed. Save to keep it.', 'busy');
+    }
+
+    function renderItems() {
+      const list = document.getElementById('itemList');
+      list.innerHTML = '';
+      if (items.length === 0) { list.innerHTML = '<p class="empty">No items added yet.</p>'; return; }
+      items.forEach(function (it, i) {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML =
+          '<div class="text"><b>' + escapeHtml(it.segment) + (it.isOneOff ? ' (one-off)' : '') + '</b>' +
+          '<span>' + escapeHtml(it.topic) + (it.detail ? ' — ' + escapeHtml(it.detail) : '') + '</span></div>' +
+          '<div class="item-actions">' +
+          '<button class="move-btn" title="Move up" aria-label="Move up" onclick="moveItem(' + i + ', -1)"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+          '<button class="move-btn" title="Move down" aria-label="Move down" onclick="moveItem(' + i + ', 1)"' + (i === items.length - 1 ? ' disabled' : '') + '>▼</button>' +
+          '<button class="remove-btn" title="Remove" aria-label="Remove" onclick="removeItem(' + i + ')">✕</button>' +
+          '</div>';
+        list.appendChild(row);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function save() {
+      const producer = selectedProducer();
+      if (!producer) { setStatus('Choose the producer first (section 1).', 'err'); document.getElementById('producerSelect').focus(); return; }
+      setStatus('Saving…', 'busy');
+      server('saveItems', currentDateKey(), items, producer).then(function (result) {
+        rememberProducer(producer);
+        setStatus('Saved ' + result.saved + ' item(s) for ' + currentDateKey() + '.', 'ok');
+      }).catch(function (err) { setStatus('Save failed: ' + err.message, 'err'); });
+    }
+
+    function setStatus(msg, cls) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.className = cls || '';
+    }
+  </script>
+  <script src="https://accounts.google.com/gsi/client" async onload="initSignIn()"></script>
+  <script>
+    setTimeout(function () {
+      if (!(window.google && google.accounts && google.accounts.id)) gateMessage('Couldn\'t load Google sign-in. Check your connection, or turn off any blocker for this page, then reload.');
+    }, 10000);
+  </script>
+</body>
+</html>{% endraw %}
