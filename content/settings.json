@@ -40,8 +40,8 @@
   },
 
   "steve": {
-    "_comment": "Where's Steve? A floating thank-you to Steve VK6SJ (Comtek Radio). show false hides it. The event below is made up for the demo.",
-    "show": true,
+    "_comment": "Where's Steve? A floating thank-you to Steve VK6SJ (Comtek Radio). Dropped 6 Dec 2026 (Phillip): show stays false. The event below is made up for the demo.",
+    "show": false,
     "where": "Wangaratta Hamfest",
     "when": "12 November 2026",
     "thanks": "Steve VK6SJ of Comtek Radio backs the NewsWest team in more ways than we can list. Thanks, Steve. Say g'day if you're there."
