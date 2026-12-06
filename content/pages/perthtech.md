@@ -6,8 +6,6 @@ There's no date or venue for the next PerthTech yet. We'd love to bring it back,
 
 PerthTech has always been paid for mostly by a big raffle, drawn on the day, alongside the ticket sales. Last time the raffle fell short of what the event cost, and the club covered the gap. We'd rather not bet the next one on raffle sales.
 
-That's why we're building a PerthTech fund through **WAARN Supporters**: if enough listeners and clubs chip in a little each year, the next PerthTech can be booked and planned with confidence, and the raffle goes back to being a bit of fun on the day. [Find out how you can help](/support/).
-
 **Want to hear first, give a talk, or help make it happen?** Email [perthtech@vk6.net](mailto:perthtech@vk6.net). Tell us what you'd like to see, too: topics, workshops, or the time of year that suits you.
 
 ## Past PerthTechs
