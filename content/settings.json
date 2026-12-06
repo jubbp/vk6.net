@@ -84,6 +84,12 @@
     "episodesJson": "https://storage.googleapis.com/vk6arn-audio-test/data/episodes.json",
     "feed": "https://storage.googleapis.com/vk6arn-audio-test/feed.xml",
     "broadcastsSheet": "1cmtffLRY8z0ajdcgXaF8VNQ0WRCG6QFaAV5hu9BSk6U",
+    "_calendars_comment": "Public Google Calendar ICS feeds for the home page's What's on and Nets boxes (6 Dec 2026). The VK4SN contest calendar (alan4sn@hotmail.com) went private, so it's left out.",
+    "calendars": {
+      "meetings": "https://calendar.google.com/calendar/ical/vk6.net_9iftqcfs9f4enanh3sn46rdrc8%40group.calendar.google.com/public/basic.ics",
+      "nets": "https://calendar.google.com/calendar/ical/vk6.net_4a9tr10mg63kvpoq780s6mdrk8%40group.calendar.google.com/public/basic.ics",
+      "contests": "https://calendar.google.com/calendar/ical/vk6.net_3m0e57jjodqmve03d09hi3gkmo%40group.calendar.google.com/public/basic.ics"
+    },
     "clubsSheet": "",
     "weeklyNotesDoc": "1wYNSBhrfeEb5IZ-0ucxJmfb9KjMkJqndp9p-BtDMcy4",
     "pageDocs": {

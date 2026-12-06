@@ -176,6 +176,17 @@ for (const [key, id] of docs) {
   });
 }
 
+// --- Google Calendars (home page What's on and Nets) ---------------------------
+
+await mkdir(new URL('calendars/', live), { recursive: true });
+for (const [name, url] of Object.entries(src.calendars || {})) {
+  await step(`calendar ${name}`, async () => {
+    const ics = await get(url);
+    if (!ics.includes('BEGIN:VCALENDAR')) throw new Error('not a calendar (is it public?)');
+    await writeFile(new URL(`calendars/${name}.ics`, live), ics);
+  });
+}
+
 // --- Google Sheets ----------------------------------------------------------
 
 for (const [file, id] of [['broadcasts.csv', src.broadcastsSheet], ['clubs.csv', src.clubsSheet]]) {
