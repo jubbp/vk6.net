@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T22:03:27.413Z",
+ "generated": "2026-12-06T22:03:20.946Z",
  "parks": {
   "total": 1463,
   "activated": 476,
@@ -25,8 +25,8 @@
   ]
  },
  "totals": {
-  "activations": 1741,
-  "qsos": 41109,
+  "activations": 1742,
+  "qsos": 41141,
   "vk6Activators": 31,
   "huntersChecked": 40
  },
@@ -42,6 +42,18 @@
    "phone": 19,
    "park": "Mettams Pool State Beach",
    "late": false
+  },
+  {
+   "date": "2026-12-03",
+   "seen": "2026-12-07",
+   "call": "VK6ASK",
+   "ref": "AU-0123",
+   "qsos": 32,
+   "cw": 0,
+   "data": 0,
+   "phone": 32,
+   "park": "Goldfields Woodlands National Park",
+   "late": true
   },
   {
    "date": "2026-11-30",
@@ -90,7 +102,9 @@
    "phone": 8,
    "park": "Dalyellup State Beach",
    "late": true
-  },
+  }
+ ],
+ "month": [
   {
    "date": "2026-11-23",
    "seen": "2026-11-29",
@@ -100,8 +114,7 @@
    "cw": 0,
    "data": 1,
    "phone": 0,
-   "park": "Dalyellup State Beach",
-   "late": true
+   "park": "Dalyellup State Beach"
   },
   {
    "date": "2026-11-22",
@@ -112,11 +125,8 @@
    "cw": 0,
    "data": 9,
    "phone": 4,
-   "park": "Dalyellup State Beach",
-   "late": true
-  }
- ],
- "month": [
+   "park": "Dalyellup State Beach"
+  },
   {
    "date": "2026-11-22",
    "seen": "2026-11-24",
@@ -226,31 +236,9 @@
    "data": 0,
    "phone": 10,
    "park": "Swan River Management Area"
-  },
-  {
-   "date": "2026-11-13",
-   "seen": "2026-11-15",
-   "call": "VK6KN",
-   "ref": "AU-3294",
-   "qsos": 14,
-   "cw": 4,
-   "data": 0,
-   "phone": 10,
-   "park": "Swan Estuary-Pelican Point Nature Reserve"
-  },
-  {
-   "date": "2026-11-13",
-   "seen": "2026-11-15",
-   "call": "VK6KN",
-   "ref": "AU-10565",
-   "qsos": 14,
-   "cw": 4,
-   "data": 0,
-   "phone": 10,
-   "park": "Swan National Wild and Scenic River"
   }
  ],
- "monthCount": 25,
+ "monthCount": 26,
  "activatorsYear": [
   {
    "call": "VK6DS",
@@ -266,9 +254,9 @@
   },
   {
    "call": "VK6KN",
-   "activations": 63,
+   "activations": 62,
    "parks": 19,
-   "qsos": 2140
+   "qsos": 2113
   },
   {
    "call": "VK6ALE",
@@ -284,9 +272,9 @@
   },
   {
    "call": "VK6ASK",
-   "activations": 31,
-   "parks": 26,
-   "qsos": 634
+   "activations": 32,
+   "parks": 27,
+   "qsos": 666
   },
   {
    "call": "VK6LK",
@@ -346,9 +334,9 @@
   },
   {
    "call": "VK6ASK",
-   "activations": 51,
-   "parks": 41,
-   "qsos": 1068
+   "activations": 52,
+   "parks": 42,
+   "qsos": 1100
   },
   {
    "call": "VK6WTF",
@@ -494,15 +482,15 @@
   "2023": 162,
   "2024": 484,
   "2025": 565,
-  "2026": 445
+  "2026": 446
  },
  "months": [
   {
    "month": "2026-12",
-   "activations": 1,
-   "parks": 1,
+   "activations": 2,
+   "parks": 2,
    "firstEver": 0,
-   "qsos": 49,
+   "qsos": 81,
    "top": {
     "call": "VK6MFP",
     "activations": 1
