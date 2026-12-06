@@ -12,7 +12,7 @@ permalink: /news/broadcasts/
   </div>
 </header>
 <div class="wrap">
-  <p class="card-links"><a class="button" href="{{ '/news/coverage/' | url }}">See it on a map</a> <a class="button ghost" href="{{ '/news/relay/' | url }}">Relay NewsWest</a></p>
+  <p class="card-links"><a class="button" href="{{ '/news/relay/' | url }}">Relay NewsWest</a></p>
   {%- for g in broadcasts.groups %}
   <section class="schedule-group">
     <h2>{{ g.day }}{% if g.time and g.time != "Ongoing" %} <span class="time">{{ g.time }}</span>{% endif %}</h2>
