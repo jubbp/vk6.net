@@ -62,6 +62,7 @@ jsonld:
     <h2>In this week's NewsWest <small>{{ latest.longDate if latest }}</small></h2>
     {%- if latest and latest.items.length %}
     <ul class="feed segs">{% for it in latest.items | limit(6) %}{% if it.start or it.start === 0 %}<li><a class="when" href="{{ ('/episodes/' + latest.slug + '/?t=' + it.start) | url }}">{{ it.start | clock }}</a><span>{% if it.segment %}<b>{{ it.segment }}:</b> {% endif %}{{ it.topic }}</span></li>{% endif %}{% endfor %}</ul>
+    {%- else %}<p class="muted">The segment list for this episode isn't up yet. You can listen to the whole episode now, at the top of the page.</p>
     {%- endif %}
     <p class="tile-more"><a href="{{ '/news/listen/' | url }}">Every episode</a> · <a href="{{ '/callbacks/' | url }}">Register your callback</a></p>
   </section>

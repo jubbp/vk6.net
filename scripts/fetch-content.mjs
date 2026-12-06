@@ -78,6 +78,23 @@ async function fromOldHost(base) {
   });
 }
 
+// The production bucket's own file list (public JSON API): root = current episode, archive/YYYY/MM/.
+async function fromBucket(base) {
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const bucket = base.match(/storage\.googleapis\.com\/([^/]+)\//)[1];
+  const files = [];
+  let page = '';
+  do {
+    const r = JSON.parse(await get(`https://storage.googleapis.com/storage/v1/b/${bucket}/o?fields=items(name,size),nextPageToken${page && `&pageToken=${page}`}`));
+    for (const o of r.items || []) if (/^(archive\/\d{4}\/\d{2}\/)?\d{8}\.newswest\.mp3$/i.test(o.name)) files.push(o);
+    page = r.nextPageToken || '';
+  } while (page);
+  return files.map((o) => {
+    const [, yy, mm, dd] = o.name.match(/(\d{4})(\d{2})(\d{2})\.newswest\.mp3$/i);
+    return { date: `${yy}-${mm}-${dd}`, title: `NewsWest, ${Number(dd)} ${MONTHS[Number(mm) - 1]} ${yy}`, audio: base + o.name, bytes: Number(o.size) || null, producer: '', items: [], summary: '', transcript: null };
+  });
+}
+
 // This week's show notes Doc: segment headlines like "**1:08 RAOTC November bulletin, tomorrow (Clive VK6CSW)**".
 // Only the headlines are used; the body text can hold people's contact details.
 function notesFromDoc(md) {
@@ -94,11 +111,11 @@ function notesFromDoc(md) {
 
 await step('episodes', async () => {
   let episodes;
-  if (src.oldHost) {
-    episodes = await fromOldHost(src.oldHost);
+  if (src.bucket || src.oldHost) {
+    episodes = src.bucket ? await fromBucket(src.bucket) : await fromOldHost(src.oldHost);
     // Play from the HTTPS copy in the bucket where the file is there (same paths as the old host).
     let mirrored = 0;
-    if (src.audioMirror) {
+    if (!src.bucket && src.audioMirror) {
       const bucket = src.audioMirror.match(/storage\.googleapis\.com\/([^/]+)\//)[1];
       const names = new Set();
       let page = '';
@@ -135,6 +152,7 @@ await step('episodes', async () => {
     } catch { /* notes are optional */ }
     episodes.sort((a, b) => b.date.localeCompare(a.date));
     await writeFile(new URL('episodes.json', live), JSON.stringify(episodes, null, 1));
+    if (src.bucket) return `${episodes.length} episodes from ${src.bucket}`;
     return `${episodes.length} episodes from ${src.oldHost}${src.audioMirror ? `, ${mirrored} playing from ${src.audioMirror}` : ''}`;
   }
   try {

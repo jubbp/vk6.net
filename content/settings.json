@@ -1,5 +1,5 @@
 {
-  "preview": true,
+  "preview": false,
   "siteName": "vk6.net",
   "club": "WA Amateur Radio News",
   "org": "WA Amateur Radio News Inc",
@@ -72,7 +72,9 @@
   },
 
   "sources": {
-    "_episodes_comment": "Demo: episodes listed from the current audio host (HTTP only, so they only play on an HTTP preview). Blank oldHost = use episodesJson/feed.",
+    "_bucket_comment": "Since 6 Dec 2026: episodes listed from the production bucket's file list (HTTPS), with chapters and this week's notes added. Blank bucket = use oldHost, then episodesJson/feed.",
+    "bucket": "https://storage.googleapis.com/audio.vk6.net/",
+    "_episodes_comment": "Before 6 Dec 2026: episodes listed from the old audio host (HTTP only). Used only when bucket is blank.",
     "oldHost": "http://audio.vk6.net/",
     "_audioMirror_comment": "Until the cutover: the episode list comes from oldHost, but audio plays from this HTTPS copy of it (browsers won't play HTTP audio on an HTTPS page). Episodes not copied yet keep their oldHost link. Blank = play from oldHost.",
     "audioMirror": "https://storage.googleapis.com/audio.vk6.net/",
