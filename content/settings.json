@@ -57,6 +57,9 @@
     ]
   },
 
+  "_analytics_comment": "Visitor statistics: Google Analytics 4 (Phillip, 6 Dec 2026). googleAnalytics = the web stream's Measurement ID (G-XXXXXXXXXX). Blank = no statistics. Only loaded when preview is false; not on the producers' page.",
+  "analytics": { "googleAnalytics": "G-C2HZTE4W56" },
+
   "forms": {
     "callbacks": "https://docs.google.com/forms/d/e/1FAIpQLSfVHjYS4ssYIStg7U2s5ctwvGlzWaPL81SJQE_A02_7v5nlQQ/viewform",
     "broadcasterSignup": "https://docs.google.com/forms/d/e/1FAIpQLSfPjCqIUCVemNxsdCKNxdlIrQj2tQoSkLTSkgUv73t75V8abg/viewform",

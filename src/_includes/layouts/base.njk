@@ -45,6 +45,11 @@
   {%- if jsonld %}
   <script type="application/ld+json">{{ jsonld | json | safe }}</script>
   {%- endif %}
+  {%- if not settings.preview and settings.analytics and settings.analytics.googleAnalytics %}
+  {#- Visitor statistics (Google Analytics 4, no advertising features); see the privacy page. -#}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.analytics.googleAnalytics }}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ settings.analytics.googleAnalytics }}',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+  {%- endif %}
 </head>
 <body class="{{ bodyClass }}">
   <a class="skip" href="#main">Skip to content</a>
