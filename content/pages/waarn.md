@@ -9,7 +9,7 @@ WA Amateur Radio News (WAARN) is the amateur radio club that produces **NewsWest
 
 ## The NewsWest team
 
-NewsWest is produced by a small team who take turns as producer: **Anthony VK6AXB, Bob VK6POP, Darren VK6EK, Phillip VK6DEV and Steve VK6SJ**. A production schedule plans the weeks ahead, so regular segments and contributions land in the right episode.
+NewsWest is produced by a small team who take turns as producer: **Anthony VK6AXB, Darren VK6EK, Phillip VK6DEV and Steve VK6SJ**, with Bob VK6POP as a regular contributor. A production schedule plans the weeks ahead, so regular segments and contributions land in the right episode.
 
 Our editorial policy is simple: every item must relate to amateur radio and Western Australia. We don't use filler, so some weeks are longer than others.
 
