@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T22:03:29.249Z",
+ "generated": "2026-12-08T22:03:08.943Z",
  "parks": {
   "total": 1463,
   "activated": 476,
@@ -90,7 +90,9 @@
    "phone": 0,
    "park": "Rapids Conservation Park",
    "late": false
-  },
+  }
+ ],
+ "month": [
   {
    "date": "2026-11-25",
    "seen": "2026-12-01",
@@ -100,11 +102,8 @@
    "cw": 0,
    "data": 14,
    "phone": 8,
-   "park": "Dalyellup State Beach",
-   "late": true
-  }
- ],
- "month": [
+   "park": "Dalyellup State Beach"
+  },
   {
    "date": "2026-11-23",
    "seen": "2026-11-29",
@@ -225,20 +224,9 @@
    "data": 0,
    "phone": 10,
    "park": "Swan Estuary Marine Park"
-  },
-  {
-   "date": "2026-11-13",
-   "seen": "2026-11-15",
-   "call": "VK6KN",
-   "ref": "AU-3025",
-   "qsos": 14,
-   "cw": 4,
-   "data": 0,
-   "phone": 10,
-   "park": "Swan River Management Area"
   }
  ],
- "monthCount": 22,
+ "monthCount": 20,
  "activatorsYear": [
   {
    "call": "VK6DS",
