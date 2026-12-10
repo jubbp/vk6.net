@@ -1,5 +1,8 @@
 import ical from 'node-ical';
 import { readContent } from '../_lib/content.js';
+// node-ical's recurrence expansion uses the machine's own zone, so pin it to Perth: GitHub's build
+// runner is on UTC, which put every recurring event 8 hours early.
+process.env.TZ = 'Australia/Perth';
 // The VK6 club, nets and contest calendars (Google Calendar ICS, fetched into content/_live/calendars/),
 // expanded into dated occurrences for the next few weeks. Times are shown in Perth (UTC+8, no daylight saving).
 const DAYS = 56;

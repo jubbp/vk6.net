@@ -29,6 +29,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      TZ: Australia/Perth   # calendar times are built in Perth time
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
