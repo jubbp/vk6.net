@@ -4473,10 +4473,28 @@
   }
  },
  "AU-0123": {
-  "activations": 5,
-  "attempts": 6,
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "activations": 6,
+  "attempts": 7,
+  "fetched": "2026-12-06T22:03:20.946Z",
+  "seen": {
+   "20241210|VK2USH": "2024-12-10",
+   "20190910|VK4FDJL": "2019-09-10",
+   "20190909|VK4FDJL": "2019-09-09",
+   "20170926|VK6MB/SK": "2017-09-26",
+   "20150614|VK6MB/SK": "2015-06-14",
+   "20150613|VK6MB/SK": "2015-06-13",
+   "20261203|VK6ASK": "2026-12-07"
+  },
   "history": [
+   {
+    "activeCallsign": "VK6ASK",
+    "qso_date": "20261203",
+    "totalQSOs": 32,
+    "qsosCW": 0,
+    "qsosDATA": 0,
+    "qsosPHONE": 32,
+    "locationDesc": "AU-WA"
+   },
    {
     "activeCallsign": "VK2USH",
     "qso_date": "20241210",
@@ -4531,15 +4549,7 @@
     "qsosPHONE": 12,
     "locationDesc": "AU-WA"
    }
-  ],
-  "seen": {
-   "20241210|VK2USH": "2024-12-10",
-   "20190910|VK4FDJL": "2019-09-10",
-   "20190909|VK4FDJL": "2019-09-09",
-   "20170926|VK6MB/SK": "2017-09-26",
-   "20150614|VK6MB/SK": "2015-06-14",
-   "20150613|VK6MB/SK": "2015-06-13"
-  }
+  ]
  },
  "AU-0128": {
   "activations": 1,
