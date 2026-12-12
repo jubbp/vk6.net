@@ -19,9 +19,9 @@ list:
   - { key: corrections, text: corrections, title: Corrections and removals, eyebrow: About this site }
 permalink: "/{{ p.key }}/"
 eleventyComputed:
-  title: "{{ p.title }}"
-  eyebrow: "{{ p.eyebrow }}"
-  lede: "{{ p.lede }}"
+  title: "{{ p.title | safe }}"
+  eyebrow: "{{ p.eyebrow | safe }}"
+  lede: "{{ p.lede | safe }}"
 ---
 {{ pages[p.text].html | safe }}
 {%- if p.key == "becoming-an-amateur" %}

@@ -7,8 +7,8 @@ pagination:
 permalink: "/episodes/{{ ep.slug }}/"
 ogType: article
 eleventyComputed:
-  title: "{{ ep.title }}"
-  description: "NewsWest amateur radio news for {{ ep.longDate }}{% if ep.items.length %}: {% for it in ep.items %}{{ it.topic }}{% if not loop.last %}; {% endif %}{% endfor %}{% endif %}"
+  title: "{{ ep.title | safe }}"
+  description: "NewsWest amateur radio news for {{ ep.longDate }}{% if ep.items.length %}: {% for it in ep.items %}{{ it.topic | safe }}{% if not loop.last %}; {% endif %}{% endfor %}{% endif %}"
   ogAudio: "{{ ep.audio }}"
   jsonld:
     "@context": https://schema.org
