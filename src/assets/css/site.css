@@ -242,6 +242,11 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--wash); bor
 .notes li { margin-bottom: 0.4em; }
 .notes li::marker { color: var(--accent); }
 .notes .t { font: 500 0.82rem var(--mono); color: var(--muted); margin-right: 4px; }
+/* Wrapped lines line up under the text, not under the time */
+.notes > li > .t { float: left; margin: 2px 8px 0 0; box-sizing: border-box; min-width: calc(5ch + 14px); text-align: center; }
+.notes > li > .nt { display: flow-root; }
+.notes > li > ul { clear: left; }
+.notes .nw { white-space: nowrap; }
 /* Presenter after the item, de-emphasised: the content comes first */
 .by { font-size: 0.86em; color: var(--muted); white-space: nowrap; }
 .by::before { content: "· "; }
@@ -253,7 +258,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--wash); bor
 .notes li.current, .notes li.cued { color: var(--link); }
 .notes li.current > button.t, .notes li.cued > button.t { border-color: var(--link); background: color-mix(in srgb, var(--link) 12%, transparent); }
 .notes button.share { background: none; border: 0; padding: 2px 4px; margin-left: 2px; color: var(--muted); cursor: pointer; vertical-align: -2px; opacity: 0.55; border-radius: 4px; }
-.notes li:hover > button.share, .notes button.share:focus-visible { opacity: 1; }
+.notes li:hover button.share, .notes button.share:focus-visible { opacity: 1; }
 .notes button.share:hover { color: var(--link); }
 .notes button.share.copied { opacity: 1; color: var(--link); }
 .notes button.share.copied::after { content: " Link copied"; font: 500 0.78rem var(--mono); }
