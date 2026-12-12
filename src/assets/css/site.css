@@ -242,6 +242,9 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--wash); bor
 .notes li { margin-bottom: 0.4em; }
 .notes li::marker { color: var(--accent); }
 .notes .t { font: 500 0.82rem var(--mono); color: var(--muted); margin-right: 4px; }
+/* Presenter after the item, de-emphasised: the content comes first */
+.by { font-size: 0.86em; color: var(--muted); white-space: nowrap; }
+.by::before { content: "· "; }
 .notes button.t { background: none; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--link); cursor: pointer; }
 .notes button.t:hover { border-color: var(--link); }
 .notes li.seekable { cursor: pointer; }
@@ -547,7 +550,7 @@ table.lb tbody tr:first-child td { font-weight: 700; }
 :root[data-mode="dark"] .tag-sample { color: var(--gold); }
 @media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) .tag-sample { color: var(--gold); } }
 .allstar-summary { margin: 0 0 14px; }
-.hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 12px; }
+.allstar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 12px; }
 .hub-card { border: 1px solid var(--line); border-top: 4px solid var(--muted); border-radius: 8px; padding: 12px 14px; background: var(--bg); }
 .hub-card.is-up { border-top-color: var(--green); } .hub-card.is-stale { border-top-color: var(--coral); }
 .hub-card header { display: grid; gap: 2px; margin-bottom: 8px; }

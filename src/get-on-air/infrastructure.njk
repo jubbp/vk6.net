@@ -42,7 +42,7 @@ scripts: [/assets/js/infrastructure.js]
   <section class="card" style="--bar: var(--accent)" aria-labelledby="links-h" id="allstar">
     <h2 id="links-h">Linked networks <small>AllStar, live</small></h2>
     <p class="allstar-summary" aria-live="polite"><span class="muted">Checking the AllStar hubs…</span></p>
-    <div class="hub-grid">
+    <div class="allstar-grid">
       {%- for h in I.hubs %}
       <article class="hub-card" data-hub="{{ h.node }}">
         <header><b>{{ h.title }}</b><span class="muted small">{% if h.sub %}{{ h.sub }} · {% endif %}AllStar {{ h.node }}</span><span class="hub-state muted small">…</span></header>
