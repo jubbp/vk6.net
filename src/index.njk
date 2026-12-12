@@ -11,8 +11,8 @@ jsonld:
   foundingDate: "2015-01"
 ---
 {%- set latest = episodes[0] %}
-{#- The hub front page: everything on the air in VK6. Cards: what's on, WA parks, this week's NewsWest,
-    nets, support, and parks waiting for a first activation. Calendars from _data/calendar.js, POTA from _data/pota.js. -#}
+{#- The hub front page: everything on the air in VK6. Cards: this week's NewsWest, what's on, WA parks,
+    nets, and parks waiting for a first activation. Calendars from _data/calendar.js, POTA from _data/pota.js. -#}
 <div class="wrap hub-hero">
   <div class="hub-intro">
     <p class="kicker">vk6.net · amateur radio in Western Australia</p>
@@ -34,6 +34,16 @@ jsonld:
 </div>
 
 <div class="wrap hub-grid">
+  {#- This week's NewsWest, segment by segment; first, so on a phone it sits straight under the player -#}
+  <section class="card tile" style="--bar: var(--navy)">
+    <h2>In this week's NewsWest <small>{{ latest.longDate if latest }}</small></h2>
+    {%- if latest and latest.items.length %}
+    <ul class="feed segs">{% for it in latest.items | limit(10) %}{% if it.start or it.start === 0 %}<li><a class="when" href="{{ ('/episodes/' + latest.slug + '/?t=' + it.start) | url }}">{{ it.start | clock }}</a><span>{{ it.topic }}{% if it.segment %} <span class="by">{{ it.segment }}</span>{% endif %}</span></li>{% endif %}{% endfor %}</ul>
+    {%- else %}<p class="muted">The segment list for this episode isn't up yet. You can listen to the whole episode now, at the top of the page.</p>
+    {%- endif %}
+    <p class="tile-more"><a href="{{ '/news/listen/' | url }}">Every episode</a> · <a href="{{ '/callbacks/' | url }}">Register your callback</a></p>
+  </section>
+
   {#- What's on: club meetings and contests, next fortnight -#}
   {%- set upcoming = calendar.events | before(calendar.twoWeeks) %}
   <section class="card tile tile-teal" style="--bar: var(--accent)">
@@ -55,16 +65,6 @@ jsonld:
     <div class="mini-stats"><div><b>{{ pota.parks.total | thousands }}</b><span>WA parks</span></div><div><b>{{ pota.parks.never | thousands }}</b><span>never activated</span></div></div>
     {%- else %}<p class="muted">POTA figures coming soon.</p>{% endif %}
     <p class="tile-more"><a href="{{ '/portable/pota/' | url }}">Parks on the Air in WA</a></p>
-  </section>
-
-  {#- This week's NewsWest, segment by segment -#}
-  <section class="card tile" style="--bar: var(--navy)">
-    <h2>In this week's NewsWest <small>{{ latest.longDate if latest }}</small></h2>
-    {%- if latest and latest.items.length %}
-    <ul class="feed segs">{% for it in latest.items | limit(10) %}{% if it.start or it.start === 0 %}<li><a class="when" href="{{ ('/episodes/' + latest.slug + '/?t=' + it.start) | url }}">{{ it.start | clock }}</a><span>{{ it.topic }}{% if it.segment %} <span class="by">{{ it.segment }}</span>{% endif %}</span></li>{% endif %}{% endfor %}</ul>
-    {%- else %}<p class="muted">The segment list for this episode isn't up yet. You can listen to the whole episode now, at the top of the page.</p>
-    {%- endif %}
-    <p class="tile-more"><a href="{{ '/news/listen/' | url }}">Every episode</a> · <a href="{{ '/callbacks/' | url }}">Register your callback</a></p>
   </section>
 
   {#- Nets, next few days -#}
