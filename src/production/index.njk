@@ -196,10 +196,24 @@ eleventyExcludeFromCollections: true
     // Base64 makes the upload a third bigger, and Apps Script takes about 50 MB per request.
     const MAX_AUDIO_MB = 35;
     const PRODUCER_KEY = 'newswestProducerName';
+    const DRAFT_KEY = 'newswestDraft_';   // + YYYYMMDD: unsaved show notes on this device
 
     let idToken = null;   // Google ID token, kept in memory only (lasts an hour)
     let started = false;
     let items = [];
+
+    // Unsaved notes are kept on this device per episode date until they're
+    // saved, so an expired sign-in, a refresh or a closed tab never loses them.
+    function storeDraft(dateKey) {
+      try { localStorage.setItem(DRAFT_KEY + dateKey, JSON.stringify(items)); } catch (e) { /* storage blocked */ }
+    }
+    function readDraft(dateKey) {
+      try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY + dateKey) || 'null'); return Array.isArray(d) ? d : null; } catch (e) { return null; }
+    }
+    function clearDraft(dateKey) {
+      try { localStorage.removeItem(DRAFT_KEY + dateKey); } catch (e) { /* storage blocked */ }
+    }
+    function itemsChanged() { storeDraft(currentDateKey()); renderItems(); }
 
     // --- Sign-in -----------------------------------------------------------
     // "Sign in with Google" always shows an account chooser, so being signed in
@@ -252,7 +266,7 @@ eleventyExcludeFromCollections: true
         .then(function (d) {
           if (d && d.ok) return d.result;
           const msg = d && d.error ? d.error : 'No reply from the server.';
-          if (/^Please sign in again/.test(msg)) showGate('Your sign-in has expired. Please sign in again.');
+          if (/^Please sign in again/.test(msg)) showGate('Your sign-in has expired. Please sign in again. Your notes are kept on this device.');
           throw new Error(msg);
         });
     }
@@ -418,14 +432,24 @@ eleventyExcludeFromCollections: true
       if (items.length === 0) { sendAudio(); return; }
       setStatus('Saving show notes…', 'busy');
       server('saveItems', dateKey, items, producer)
-        .then(function () { rememberProducer(producer); sendAudio(); })
+        .then(function () { clearDraft(dateKey); rememberProducer(producer); sendAudio(); })
         .catch(function (err) { finish('Show notes not saved, so the audio wasn\'t uploaded: ' + err.message, 'err'); });
     }
 
     // --- Show notes --------------------------------------------------------
     function loadExisting() {
+      const dateKey = currentDateKey();
+      const draft = readDraft(dateKey);
+      if (draft) {
+        // Unsaved notes from this device win over the saved copy.
+        items = draft;
+        renderItems();
+        setStatus('Your unsaved notes for this date are back (' + items.length + ' item(s)). Save or upload to keep them.', 'busy');
+        return;
+      }
       setStatus('Loading existing notes for this date…', 'busy');
-      server('getExistingItems', currentDateKey()).then(function (existing) {
+      server('getExistingItems', dateKey).then(function (existing) {
+        if (dateKey !== currentDateKey() || readDraft(dateKey)) return;   // changed meanwhile
         items = existing || [];
         renderItems();
         setStatus(items.length ? 'Loaded ' + items.length + ' saved item(s) for this date.' : 'No items saved yet for this date.', 'ok');
@@ -455,11 +479,11 @@ eleventyExcludeFromCollections: true
       document.getElementById('oneOffName').value = '';
       document.getElementById('itemTopic').value = '';
       document.getElementById('itemDetail').value = '';
-      renderItems();
+      itemsChanged();
       setStatus('Added. Save when you\'re done.', 'busy');
     }
 
-    function removeItem(index) { items.splice(index, 1); renderItems(); }
+    function removeItem(index) { items.splice(index, 1); itemsChanged(); }
 
     // Items are saved, and shown in podcast apps, in this order: the running order.
     function moveItem(index, delta) {
@@ -467,7 +491,7 @@ eleventyExcludeFromCollections: true
       if (target < 0 || target >= items.length) return;
       const moved = items.splice(index, 1)[0];
       items.splice(target, 0, moved);
-      renderItems();
+      itemsChanged();
       setStatus('Order changed. Save to keep it.', 'busy');
     }
 
@@ -497,8 +521,10 @@ eleventyExcludeFromCollections: true
     function save() {
       const producer = selectedProducer();
       if (!producer) { setStatus('Choose the producer first (section 1).', 'err'); document.getElementById('producerSelect').focus(); return; }
+      const dateKey = currentDateKey();
       setStatus('Saving…', 'busy');
-      server('saveItems', currentDateKey(), items, producer).then(function (result) {
+      server('saveItems', dateKey, items, producer).then(function (result) {
+        clearDraft(dateKey);
         rememberProducer(producer);
         setStatus('Saved ' + result.saved + ' item(s) for ' + currentDateKey() + '.', 'ok');
       }).catch(function (err) { setStatus('Save failed: ' + err.message, 'err'); });
