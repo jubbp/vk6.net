@@ -476,7 +476,9 @@ table.lb tbody tr:first-child td { font-weight: 700; }
 .mini-stats b { font: 800 1.4rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
 .mini-stats span { color: var(--muted); font-size: 0.78rem; }
 @media (max-width: 1020px) { .hub-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 860px) { .hub-hero { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .hub-hero { grid-template-columns: minmax(0, 1fr); } }
+/* On a phone the logo is hidden, so the home player drops its logo column too */
+@media (max-width: 620px) { .hub-player .player-panel { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .hub-grid { grid-template-columns: 1fr; } }
 
 .tile .feed .when br + * { display: none; }
