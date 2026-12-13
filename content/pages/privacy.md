@@ -6,7 +6,7 @@ NewsWest audio, show notes and, in future, transcripts are published permanently
 
 ## What we collect
 
-- **This website** uses Google Analytics to count visits: pages viewed, the site that referred you, your device and browser type, and your approximate location (city or region). Google Analytics sets cookies in your browser to tell new visitors from returning ones. We see totals only, not who you are, and we don't use it for advertising. You can block it with your browser's privacy settings or Google's opt-out add-on (https://tools.google.com/dlpage/gaoptout).
+- **This website** uses Google Analytics to count visits: pages viewed, episodes played in the website's player, the site that referred you, your device and browser type, and your approximate location (city or region). Google Analytics sets cookies in your browser to tell new visitors from returning ones. We see totals only, not who you are, and we don't use it for advertising. You can block it with your browser's privacy settings or Google's opt-out add-on (https://tools.google.com/dlpage/gaoptout).
 - **Downloads** from audio.vk6.net are logged by our hosting provider. We keep only totals (for example, downloads per episode); raw logs, which include IP addresses, are deleted automatically after about 30 days.
 - **Callback and sign-up forms** collect what you enter (such as your callsign, name and email). We use it only for the purpose of that form.
 

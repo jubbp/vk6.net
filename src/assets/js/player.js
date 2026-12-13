@@ -128,6 +128,17 @@
     ['play', 'pause', 'ended'].forEach((e) => audio.addEventListener(e, sync));
     ['timeupdate', 'loadedmetadata', 'durationchange', 'emptied'].forEach((e) => audio.addEventListener(e, tick));
     ['timeupdate', 'emptied'].forEach((e) => audio.addEventListener(e, () => markCurrent(audio)));
+    // Visitor statistics (only where the Analytics tag is loaded): one "play" per episode per page view,
+    // and "listen_75" once three-quarters of it has been heard. Download clicks are counted by Analytics itself.
+    const sent = new Set();
+    const track = (name) => {
+      const ep = ((audio.currentSrc || audio.src).match(/(\d{8})[^/]*\.mp3/i) || [])[1];
+      if (!ep || sent.has(name + ep) || typeof window.gtag !== 'function') return;
+      sent.add(name + ep);
+      window.gtag('event', name, { episode: `${ep.slice(0, 4)}-${ep.slice(4, 6)}-${ep.slice(6)}` });
+    };
+    audio.addEventListener('playing', () => track('play'));
+    audio.addEventListener('timeupdate', () => { if (audio.duration && audio.currentTime / audio.duration >= 0.75) track('listen_75'); });
     // Another page script may swap the episode (Listen page): keep the chosen speed.
     audio.addEventListener('loadstart', () => { audio.playbackRate = SPEEDS.includes(Number(speed.textContent.replace('×', ''))) ? Number(speed.textContent.replace('×', '')) : 1; tick(); });
   });
