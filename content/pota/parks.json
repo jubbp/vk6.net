@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-12T22:04:07.369Z",
+ "fetched": "2026-12-13T22:04:17.135Z",
  "parks": [
   {
    "reference": "AU-0003",
@@ -1334,9 +1334,9 @@
    "longitude": 116.086,
    "grid": "OF88bd",
    "locationDesc": "AU-WA",
-   "attempts": 16,
-   "activations": 14,
-   "qsos": 793,
+   "attempts": 17,
+   "activations": 15,
+   "qsos": 897,
    "website": null,
    "notes": null
   },
@@ -16947,9 +16947,9 @@
    "longitude": 115.752,
    "grid": "OF78vd",
    "locationDesc": "AU-WA",
-   "attempts": 0,
-   "activations": 0,
-   "qsos": 0,
+   "attempts": 1,
+   "activations": 1,
+   "qsos": 26,
    "website": "https://www.youtube.com/watch?v=f3cWwW-Eg1E",
    "notes": "Please note that the beach is the activation zone. This does not include grassed areas or carpark"
   },

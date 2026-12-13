@@ -3982,9 +3982,9 @@
   }
  },
  "AU-0107": {
-  "activations": 14,
-  "attempts": 16,
-  "fetched": "2026-11-17T22:03:48.803Z",
+  "activations": 15,
+  "attempts": 17,
+  "fetched": "2026-12-13T22:04:17.135Z",
   "seen": {
    "20261004|AE5TX": "2026-10-04",
    "20261004|VK6ALE": "2026-10-04",
@@ -4001,9 +4001,19 @@
    "20240805|VK6KN": "2024-08-05",
    "20240620|VK6MFP": "2024-06-20",
    "20230827|VK6LK": "2023-08-27",
-   "20261115|VK6ALE": "2026-11-18"
+   "20261115|VK6ALE": "2026-11-18",
+   "20261212|VK6ALE": "2026-12-14"
   },
   "history": [
+   {
+    "activeCallsign": "VK6ALE",
+    "qso_date": "20261212",
+    "totalQSOs": 104,
+    "qsosCW": 0,
+    "qsosDATA": 46,
+    "qsosPHONE": 58,
+    "locationDesc": "AU-WA"
+   },
    {
     "activeCallsign": "VK6ALE",
     "qso_date": "20261115",
@@ -21699,6 +21709,25 @@
     "qsosCW": 0,
     "qsosDATA": 18,
     "qsosPHONE": 0,
+    "locationDesc": "AU-WA"
+   }
+  ]
+ },
+ "AU-9924": {
+  "activations": 1,
+  "attempts": 1,
+  "fetched": "2026-12-13T22:04:17.135Z",
+  "seen": {
+   "20261213|VK6MFP": "2026-12-14"
+  },
+  "history": [
+   {
+    "activeCallsign": "VK6MFP",
+    "qso_date": "20261213",
+    "totalQSOs": 26,
+    "qsosCW": 0,
+    "qsosDATA": 15,
+    "qsosPHONE": 11,
     "locationDesc": "AU-WA"
    }
   ]

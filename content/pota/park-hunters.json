@@ -478,9 +478,9 @@
  "AU-0107": [
   "VK1AO",
   "VK2IO",
-  "VK3PF",
   "VK6NU",
-  "VK2USH"
+  "VK3PF",
+  "VK6WTF"
  ],
  "AU-0110": [
   "VK1AO",
@@ -3285,5 +3285,12 @@
   "VK3DRN",
   "VK3PF",
   "VK1AO"
+ ],
+ "AU-9924": [
+  "VK6WTF",
+  "VK6JK",
+  "JR6TPD",
+  "7N1FRE",
+  "JA9IFF"
  ]
 }

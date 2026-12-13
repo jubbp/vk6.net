@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-12T22:04:07.369Z",
+ "generated": "2026-12-13T22:04:17.135Z",
  "parks": {
   "total": 1463,
-  "activated": 476,
-  "never": 987,
-  "nearPerthNever": 45,
+  "activated": 477,
+  "never": 986,
+  "nearPerthNever": 44,
   "nearPerthExamples": [
    {
     "ref": "AU-2906",
@@ -25,12 +25,36 @@
   ]
  },
  "totals": {
-  "activations": 1742,
-  "qsos": 41141,
+  "activations": 1744,
+  "qsos": 41271,
   "vk6Activators": 31,
   "huntersChecked": 40
  },
  "recent": [
+  {
+   "date": "2026-12-13",
+   "seen": "2026-12-14",
+   "call": "VK6MFP",
+   "ref": "AU-9924",
+   "qsos": 26,
+   "cw": 0,
+   "data": 15,
+   "phone": 11,
+   "park": "Hamersley Pool State Beach",
+   "late": false
+  },
+  {
+   "date": "2026-12-12",
+   "seen": "2026-12-14",
+   "call": "VK6ALE",
+   "ref": "AU-0107",
+   "qsos": 104,
+   "cw": 0,
+   "data": 46,
+   "phone": 58,
+   "park": "John Forrest National Park",
+   "late": false
+  },
   {
    "date": "2026-12-03",
    "seen": "2026-12-07",
@@ -178,7 +202,7 @@
    "park": "Swan River Management Area"
   }
  ],
- "monthCount": 20,
+ "monthCount": 18,
  "activatorsYear": [
   {
    "call": "VK6DS",
@@ -188,21 +212,21 @@
   },
   {
    "call": "VK6MFP",
-   "activations": 79,
-   "parks": 47,
-   "qsos": 1831
-  },
-  {
-   "call": "VK6KN",
-   "activations": 62,
-   "parks": 19,
-   "qsos": 2113
+   "activations": 80,
+   "parks": 48,
+   "qsos": 1857
   },
   {
    "call": "VK6ALE",
-   "activations": 61,
+   "activations": 62,
    "parks": 45,
-   "qsos": 2772
+   "qsos": 2876
+  },
+  {
+   "call": "VK6KN",
+   "activations": 58,
+   "parks": 19,
+   "qsos": 1945
   },
   {
    "call": "VK6WTF",
@@ -244,9 +268,9 @@
  "activatorsAll": [
   {
    "call": "VK6MFP",
-   "activations": 468,
-   "parks": 196,
-   "qsos": 9376
+   "activations": 469,
+   "parks": 197,
+   "qsos": 9402
   },
   {
    "call": "VK6DS",
@@ -262,9 +286,9 @@
   },
   {
    "call": "VK6ALE",
-   "activations": 96,
+   "activations": 97,
    "parks": 64,
-   "qsos": 3920
+   "qsos": 4024
   },
   {
    "call": "VK6LK",
@@ -422,18 +446,18 @@
   "2023": 162,
   "2024": 484,
   "2025": 565,
-  "2026": 446
+  "2026": 448
  },
  "months": [
   {
    "month": "2026-12",
-   "activations": 2,
-   "parks": 2,
-   "firstEver": 0,
-   "qsos": 81,
+   "activations": 4,
+   "parks": 4,
+   "firstEver": 1,
+   "qsos": 211,
    "top": {
     "call": "VK6MFP",
-    "activations": 1
+    "activations": 2
    }
   },
   {
