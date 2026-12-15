@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T22:04:25.974Z",
+ "generated": "2026-12-15T22:04:10.593Z",
  "parks": {
   "total": 1463,
   "activated": 477,
@@ -166,20 +166,9 @@
    "data": 62,
    "phone": 0,
    "park": "Lake Joondalup Nature Reserve"
-  },
-  {
-   "date": "2026-11-15",
-   "seen": "2026-11-18",
-   "call": "VK6ALE",
-   "ref": "AU-0107",
-   "qsos": 156,
-   "cw": 0,
-   "data": 142,
-   "phone": 14,
-   "park": "John Forrest National Park"
   }
  ],
- "monthCount": 13,
+ "monthCount": 12,
  "activatorsYear": [
   {
    "call": "VK6DS",
@@ -201,9 +190,9 @@
   },
   {
    "call": "VK6KN",
-   "activations": 58,
+   "activations": 57,
    "parks": 19,
-   "qsos": 1945
+   "qsos": 1934
   },
   {
    "call": "VK6WTF",
