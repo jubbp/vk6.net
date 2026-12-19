@@ -46,7 +46,9 @@ function fromFeed(xml) {
     const notes = lines.filter((l) => l.startsWith('- ')).map((l) => {
       const body = l.slice(2);
       const i = body.indexOf(': ');
-      return i > 0 ? { segment: body.slice(0, i), topic: body.slice(i + 2), notes: [] } : { segment: '', topic: body, notes: [] };
+      const [segment, rest] = i > 0 ? [body.slice(0, i), body.slice(i + 2)] : ['', body];
+      const d = rest.indexOf(' — ');
+      return d > 0 ? { segment, topic: rest.slice(0, d), notes: [rest.slice(d + 3)] } : { segment, topic: rest, notes: [] };
     });
     const producer = (text.match(/Produced by ([^\n]+?)\.?\s*$/m) || [])[1] || '';
     return {
@@ -144,6 +146,21 @@ await step('episodes', async () => {
         (byDate[`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`] ??= []).push({ segment: (who || '').trim(), topic: title.trim(), start: Number(sec) || 0, notes: [] });
       }
       for (const e of episodes) if (byDate[e.date]) e.items = byDate[e.date].sort((a, b) => a.start - b.start);
+    }
+    // No transcript segments? Use the show notes the producer entered on the publishing page,
+    // which the publisher writes into the podcast feed (untimed, with the producer credit).
+    if (src.feed) {
+      try {
+        const byDate = Object.fromEntries(fromFeed(await get(src.feed)).map((f) => [f.date, f]));
+        let used = 0;
+        for (const e of episodes) {
+          const f = byDate[e.date];
+          if (!f) continue;
+          if (!e.items.length && f.items.length) { e.items = f.items; used++; }
+          if (!e.producer && f.producer) e.producer = f.producer;
+        }
+        if (used) console.log(`      show notes from the feed for ${used} episode(s)`);
+      } catch (err) { console.warn(`WARN  feed notes: ${err.message}`); }
     }
     try {
       const n = notesFromDoc(await get(`https://docs.google.com/document/d/${src.weeklyNotesDoc}/export?format=md`));
