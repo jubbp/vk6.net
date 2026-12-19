@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T22:03:22.963Z",
+ "generated": "2026-12-19T22:02:33.152Z",
  "parks": {
   "total": 1463,
   "activated": 477,
@@ -178,9 +178,9 @@
   },
   {
    "call": "VK6DS",
-   "activations": 79,
+   "activations": 77,
    "parks": 27,
-   "qsos": 1923
+   "qsos": 1897
   },
   {
    "call": "VK6ALE",
