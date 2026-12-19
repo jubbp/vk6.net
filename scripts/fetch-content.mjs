@@ -134,19 +134,36 @@ await step('episodes', async () => {
       const inBucket = new Set(episodes.filter((e) => e.audio.startsWith(src.audioMirror)).map((e) => e.date));
       episodes = episodes.filter((e) => e.audio.startsWith(src.audioMirror) || !inBucket.has(e.date));
     }
-    // Chapter titles from the transcription trial's segment index (date, seconds, title, presenter):
-    // the working copy next door if present, otherwise the copy kept in content/.
-    const local = src.chaptersLocal && new URL(`../${src.chaptersLocal}`, root);
-    const tsv = local && existsSync(local) ? local : src.chapters && new URL(src.chapters, root);
-    if (tsv && existsSync(tsv)) {
+    // Chapters (date, seconds, title, presenter), one TSV line each, from two places:
+    // 1. the cloud transcription job's file in the bucket (every episode it has processed);
+    // 2. the copy kept in content/ (the archive from the transcription trial, plus hand corrections),
+    //    or the working copy next door if present. An episode in this file wins over the bucket's,
+    //    so a hand correction always sticks.
+    const parseChapters = (text) => {
       const byDate = {};
-      for (const line of (await readFile(tsv, 'utf8')).split('\n')) {
+      for (const line of text.split('\n')) {
         const [d, sec, title, who] = line.split('\t');
         if (!/^\d{8}$/.test(d || '') || !title) continue;
         (byDate[`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`] ??= []).push({ segment: (who || '').trim(), topic: title.trim(), start: Number(sec) || 0, notes: [] });
       }
-      for (const e of episodes) if (byDate[e.date]) e.items = byDate[e.date].sort((a, b) => a.start - b.start);
+      return byDate;
+    };
+    let fromCloud = {};
+    if (src.chaptersBucket) {
+      try { fromCloud = parseChapters(await get(src.chaptersBucket)); }
+      catch (err) { console.warn(`WARN  bucket chapters: ${err.message}`); }
     }
+    const local = src.chaptersLocal && new URL(`../${src.chaptersLocal}`, root);
+    const tsv = local && existsSync(local) ? local : src.chapters && new URL(src.chapters, root);
+    const fromRepo = tsv && existsSync(tsv) ? parseChapters(await readFile(tsv, 'utf8')) : {};
+    const chapters = { ...fromCloud, ...fromRepo };
+    let cloudUsed = 0;
+    for (const e of episodes) {
+      if (!chapters[e.date]) continue;
+      e.items = chapters[e.date].sort((a, b) => a.start - b.start);
+      if (!fromRepo[e.date]) cloudUsed++;
+    }
+    if (cloudUsed) console.log(`      chapters from the transcription job for ${cloudUsed} episode(s)`);
     // No transcript segments? Use the show notes the producer entered on the publishing page,
     // which the publisher writes into the podcast feed (untimed, with the producer credit).
     if (src.feed) {
@@ -162,7 +179,7 @@ await step('episodes', async () => {
         if (used) console.log(`      show notes from the feed for ${used} episode(s)`);
       } catch (err) { console.warn(`WARN  feed notes: ${err.message}`); }
     }
-    try {
+    if (src.weeklyNotesDoc) try {
       const n = notesFromDoc(await get(`https://docs.google.com/document/d/${src.weeklyNotesDoc}/export?format=md`));
       const ep = episodes.find((e) => e.title === `NewsWest, ${n.day} ${n.month} ${n.year}`);
       if (ep && n.items.length) Object.assign(ep, { items: n.items, producer: n.producer });

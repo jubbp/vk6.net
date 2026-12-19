@@ -84,6 +84,8 @@
     "_chapters_comment": "Chapter titles (date, seconds, title, presenter) from the transcription trial's full segment index, refreshed with scripts/update-chapters.mjs. Blank chaptersLocal = use content/chapters.tsv.",
     "chaptersLocal": "",
     "chapters": "chapters.tsv",
+    "_chaptersBucket_comment": "The cloud transcription job's chapters for every episode it has processed (19 Dec 2026). content/chapters.tsv wins for any episode it lists, so hand corrections go there.",
+    "chaptersBucket": "https://storage.googleapis.com/audio.vk6.net/transcripts/chapters.tsv",
     "episodesJson": "https://storage.googleapis.com/audio.vk6.net/data/episodes.json",
     "feed": "https://storage.googleapis.com/audio.vk6.net/feed.xml",
     "broadcastsSheet": "1cmtffLRY8z0ajdcgXaF8VNQ0WRCG6QFaAV5hu9BSk6U",
@@ -94,7 +96,8 @@
       "contests": "https://calendar.google.com/calendar/ical/vk6.net_3m0e57jjodqmve03d09hi3gkmo%40group.calendar.google.com/public/basic.ics"
     },
     "clubsSheet": "",
-    "weeklyNotesDoc": "1wYNSBhrfeEb5IZ-0ucxJmfb9KjMkJqndp9p-BtDMcy4",
+    "_weeklyNotesDoc_comment": "Retired 19 Dec 2026: the Promo Google Doc (1wYNSBhrfeEb5IZ-0ucxJmfb9KjMkJqndp9p-BtDMcy4) is no longer used; show notes come from chapters and the producer's upload-page notes.",
+    "weeklyNotesDoc": "",
     "pageDocs": {
       "_comment": "Page key -> Google Doc ID (shared 'anyone with the link can view'). Blank = use the copy in content/pages/.",
       "home": "",
