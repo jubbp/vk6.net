@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T22:06:06.727Z",
+ "generated": "2026-12-21T22:02:55.768Z",
  "parks": {
   "total": 1463,
   "activated": 477,
@@ -30,7 +30,8 @@
   "vk6Activators": 31,
   "huntersChecked": 40
  },
- "recent": [
+ "recent": [],
+ "month": [
   {
    "date": "2026-12-13",
    "seen": "2026-12-14",
@@ -40,8 +41,7 @@
    "cw": 0,
    "data": 15,
    "phone": 11,
-   "park": "Hamersley Pool State Beach",
-   "late": false
+   "park": "Hamersley Pool State Beach"
   },
   {
    "date": "2026-12-12",
@@ -52,11 +52,8 @@
    "cw": 0,
    "data": 46,
    "phone": 58,
-   "park": "John Forrest National Park",
-   "late": false
-  }
- ],
- "month": [
+   "park": "John Forrest National Park"
+  },
   {
    "date": "2026-12-03",
    "seen": "2026-12-05",
@@ -155,20 +152,9 @@
    "data": 0,
    "phone": 10,
    "park": "City Beach State Beach"
-  },
-  {
-   "date": "2026-11-21",
-   "seen": "2026-11-23",
-   "call": "VK6WTF",
-   "ref": "AU-3600",
-   "qsos": 62,
-   "cw": 0,
-   "data": 62,
-   "phone": 0,
-   "park": "Lake Joondalup Nature Reserve"
   }
  ],
- "monthCount": 12,
+ "monthCount": 11,
  "activatorsYear": [
   {
    "call": "VK6DS",
@@ -178,21 +164,21 @@
   },
   {
    "call": "VK6MFP",
-   "activations": 77,
-   "parks": 46,
-   "qsos": 1814
+   "activations": 75,
+   "parks": 45,
+   "qsos": 1756
   },
   {
    "call": "VK6ALE",
-   "activations": 61,
-   "parks": 44,
-   "qsos": 2854
+   "activations": 58,
+   "parks": 43,
+   "qsos": 2746
   },
   {
    "call": "VK6KN",
-   "activations": 56,
+   "activations": 55,
    "parks": 19,
-   "qsos": 1913
+   "qsos": 1870
   },
   {
    "call": "VK6WTF",
