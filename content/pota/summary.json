@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T22:02:55.768Z",
+ "generated": "2026-12-22T22:03:10.933Z",
  "parks": {
   "total": 1463,
   "activated": 477,
@@ -130,31 +130,9 @@
    "data": 1,
    "phone": 0,
    "park": "Dalyellup State Beach"
-  },
-  {
-   "date": "2026-11-22",
-   "seen": "2026-11-29",
-   "call": "VK6MFP",
-   "ref": "AU-8941",
-   "qsos": 13,
-   "cw": 0,
-   "data": 9,
-   "phone": 4,
-   "park": "Dalyellup State Beach"
-  },
-  {
-   "date": "2026-11-22",
-   "seen": "2026-11-24",
-   "call": "VK6KN",
-   "ref": "AU-8731",
-   "qsos": 10,
-   "cw": 0,
-   "data": 0,
-   "phone": 10,
-   "park": "City Beach State Beach"
   }
  ],
- "monthCount": 11,
+ "monthCount": 9,
  "activatorsYear": [
   {
    "call": "VK6DS",
@@ -164,9 +142,9 @@
   },
   {
    "call": "VK6MFP",
-   "activations": 75,
-   "parks": 45,
-   "qsos": 1756
+   "activations": 73,
+   "parks": 44,
+   "qsos": 1704
   },
   {
    "call": "VK6ALE",
