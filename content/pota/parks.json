@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T22:03:10.933Z",
+ "fetched": "2026-12-23T22:03:17.685Z",
  "parks": [
   {
    "reference": "AU-0003",
@@ -9290,9 +9290,9 @@
    "longitude": 115.785,
    "grid": "OF78vg",
    "locationDesc": "AU-WA",
-   "attempts": 126,
-   "activations": 101,
-   "qsos": 2481,
+   "attempts": 127,
+   "activations": 102,
+   "qsos": 2505,
    "website": "",
    "notes": "Easy access from numerous locations, Neil Hawkins Park has benches and toilets"
   },
@@ -15686,9 +15686,9 @@
    "longitude": 115.8,
    "grid": "OF78vb",
    "locationDesc": "AU-WA",
-   "attempts": 33,
-   "activations": 28,
-   "qsos": 599,
+   "attempts": 34,
+   "activations": 29,
+   "qsos": 609,
    "website": "https://www.wagouldleague.com.au/",
    "notes": "Plenty of places to pedestrian activate."
   },
@@ -18078,9 +18078,9 @@
    "longitude": 115.672,
    "grid": "OF76uq",
    "locationDesc": "AU-WA",
-   "attempts": 10,
-   "activations": 9,
-   "qsos": 305,
+   "attempts": 12,
+   "activations": 10,
+   "qsos": 346,
    "website": "https://rivers.dwer.wa.gov.au/basin/preston-river/",
    "notes": "The Preston River can be activated anywhere along its length, from the mouth at Bunbury to the upper reaches of Glen Mervyn. Activation shall be no further than 30 metres from the river bank."
   },
@@ -18364,9 +18364,9 @@
    "longitude": 115.725,
    "grid": "OF77uw",
    "locationDesc": "AU-WA",
-   "attempts": 9,
-   "activations": 9,
-   "qsos": 271,
+   "attempts": 10,
+   "activations": 10,
+   "qsos": 281,
    "website": "https://en.wikipedia.org/wiki/North_Mole_Lighthouse",
    "notes": "Activation point is adjacent to the lighthouse."
   },

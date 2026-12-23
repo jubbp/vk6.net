@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T22:03:10.933Z",
+ "generated": "2026-12-23T22:03:17.685Z",
  "parks": {
   "total": 1463,
   "activated": 477,
@@ -25,12 +25,73 @@
   ]
  },
  "totals": {
-  "activations": 1744,
-  "qsos": 41271,
-  "vk6Activators": 31,
-  "huntersChecked": 40
+  "activations": 1749,
+  "qsos": 41356,
+  "vk6Activators": 32,
+  "huntersChecked": 41
  },
- "recent": [],
+ "recent": [
+  {
+   "date": "2026-01-17",
+   "seen": "2026-12-24",
+   "call": "VK6PCE",
+   "ref": "AU-10606",
+   "qsos": 37,
+   "cw": 0,
+   "data": 0,
+   "phone": 37,
+   "park": "Preston National Wild and Scenic River",
+   "late": true
+  },
+  {
+   "date": "2026-01-16",
+   "seen": "2026-12-24",
+   "call": "VK6PCE",
+   "ref": "AU-10606",
+   "qsos": 4,
+   "cw": 0,
+   "data": 0,
+   "phone": 4,
+   "park": "Preston National Wild and Scenic River",
+   "late": true
+  },
+  {
+   "date": "2025-11-12",
+   "seen": "2026-12-24",
+   "call": "VK6AGT",
+   "ref": "AU-10771",
+   "qsos": 10,
+   "cw": 0,
+   "data": 0,
+   "phone": 10,
+   "park": "North Mole State Historic Site",
+   "late": true
+  },
+  {
+   "date": "2025-06-30",
+   "seen": "2026-12-24",
+   "call": "VK6MFP",
+   "ref": "AU-3600",
+   "qsos": 24,
+   "cw": 0,
+   "data": 10,
+   "phone": 14,
+   "park": "Lake Joondalup Nature Reserve",
+   "late": true
+  },
+  {
+   "date": "2025-05-31",
+   "seen": "2026-12-24",
+   "call": "VK6KN",
+   "ref": "AU-8543",
+   "qsos": 10,
+   "cw": 7,
+   "data": 0,
+   "phone": 3,
+   "park": "Herdsman Lake Regional Park",
+   "late": true
+  }
+ ],
  "month": [
   {
    "date": "2026-12-13",
@@ -119,20 +180,9 @@
    "data": 14,
    "phone": 8,
    "park": "Dalyellup State Beach"
-  },
-  {
-   "date": "2026-11-23",
-   "seen": "2026-11-29",
-   "call": "VK6MFP",
-   "ref": "AU-8941",
-   "qsos": 1,
-   "cw": 0,
-   "data": 1,
-   "phone": 0,
-   "park": "Dalyellup State Beach"
   }
  ],
- "monthCount": 9,
+ "monthCount": 8,
  "activatorsYear": [
   {
    "call": "VK6DS",
@@ -198,9 +248,9 @@
  "activatorsAll": [
   {
    "call": "VK6MFP",
-   "activations": 469,
+   "activations": 470,
    "parks": 197,
-   "qsos": 9402
+   "qsos": 9426
   },
   {
    "call": "VK6DS",
@@ -210,9 +260,9 @@
   },
   {
    "call": "VK6KN",
-   "activations": 189,
+   "activations": 190,
    "parks": 38,
-   "qsos": 5840
+   "qsos": 5850
   },
   {
    "call": "VK6ALE",
@@ -251,16 +301,16 @@
    "qsos": 527
   },
   {
+   "call": "VK6AGT",
+   "activations": 20,
+   "parks": 5,
+   "qsos": 505
+  },
+  {
    "call": "VK6LDX",
    "activations": 20,
    "parks": 15,
    "qsos": 352
-  },
-  {
-   "call": "VK6AGT",
-   "activations": 19,
-   "parks": 5,
-   "qsos": 495
   },
   {
    "call": "VK6XNP",
@@ -375,8 +425,8 @@
   "2022": 21,
   "2023": 162,
   "2024": 484,
-  "2025": 565,
-  "2026": 448
+  "2025": 568,
+  "2026": 450
  },
  "months": [
   {
@@ -502,10 +552,10 @@
   },
   {
    "month": "2026-01",
-   "activations": 58,
+   "activations": 60,
    "parks": 25,
    "firstEver": 9,
-   "qsos": 1241,
+   "qsos": 1282,
    "top": {
     "call": "VK6LK",
     "activations": 11
@@ -524,10 +574,10 @@
   },
   {
    "month": "2025-11",
-   "activations": 54,
+   "activations": 55,
    "parks": 34,
    "firstEver": 7,
-   "qsos": 1150,
+   "qsos": 1160,
    "top": {
     "call": "VK6DS",
     "activations": 15
@@ -579,10 +629,10 @@
   },
   {
    "month": "2025-06",
-   "activations": 32,
+   "activations": 33,
    "parks": 23,
    "firstEver": 10,
-   "qsos": 812,
+   "qsos": 836,
    "top": {
     "call": "VK6KN",
     "activations": 11
@@ -590,10 +640,10 @@
   },
   {
    "month": "2025-05",
-   "activations": 54,
+   "activations": 55,
    "parks": 31,
    "firstEver": 16,
-   "qsos": 1521,
+   "qsos": 1531,
    "top": {
     "call": "VK6MFP",
     "activations": 19
