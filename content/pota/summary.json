@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T22:03:01.496Z",
+ "generated": "2026-12-25T22:03:04.936Z",
  "parks": {
   "total": 1463,
   "activated": 477,
@@ -169,20 +169,9 @@
    "data": 13,
    "phone": 0,
    "park": "Rapids Conservation Park"
-  },
-  {
-   "date": "2026-11-25",
-   "seen": "2026-12-01",
-   "call": "VK6MFP",
-   "ref": "AU-8941",
-   "qsos": 22,
-   "cw": 0,
-   "data": 14,
-   "phone": 8,
-   "park": "Dalyellup State Beach"
   }
  ],
- "monthCount": 8,
+ "monthCount": 7,
  "activatorsYear": [
   {
    "call": "VK6DS",
