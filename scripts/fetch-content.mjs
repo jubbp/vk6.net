@@ -165,10 +165,21 @@ await step('episodes', async () => {
     }
     if (cloudUsed) console.log(`      chapters from the transcription job for ${cloudUsed} episode(s)`);
     // No transcript segments? Use the show notes the producer entered on the publishing page,
-    // which the publisher writes into the podcast feed (untimed, with the producer credit).
-    if (src.feed) {
+    // which the publisher writes to showNotesJson for every episode (untimed, with the producer
+    // credit). The podcast feed carries them too, but only for the newest 10 episodes.
+    if (src.feed || src.showNotesJson) {
       try {
-        const byDate = Object.fromEntries(fromFeed(await get(src.feed)).map((f) => [f.date, f]));
+        const byDate = src.feed ? Object.fromEntries(fromFeed(await get(src.feed)).map((f) => [f.date, f])) : {};
+        if (src.showNotesJson) {
+          try {
+            for (const [d, n] of Object.entries(JSON.parse(await get(src.showNotesJson)))) {
+              byDate[`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`] = {
+                producer: n.producer,
+                items: n.items.map((i) => ({ segment: i.segment, topic: i.topic, notes: i.detail ? [i.detail] : [] })),
+              };
+            }
+          } catch (err) { console.warn(`WARN  show notes file: ${err.message}`); }
+        }
         let used = 0;
         for (const e of episodes) {
           const f = byDate[e.date];
@@ -176,7 +187,7 @@ await step('episodes', async () => {
           if (!e.items.length && f.items.length) { e.items = f.items; used++; }
           if (!e.producer && f.producer) e.producer = f.producer;
         }
-        if (used) console.log(`      show notes from the feed for ${used} episode(s)`);
+        if (used) console.log(`      producers' show notes for ${used} episode(s)`);
       } catch (err) { console.warn(`WARN  feed notes: ${err.message}`); }
     }
     if (src.weeklyNotesDoc) try {
