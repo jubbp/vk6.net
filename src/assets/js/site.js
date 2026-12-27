@@ -77,13 +77,16 @@
     setInterval(render, 30e3);
   });
 
-  // "Podcast feed" buttons copy the address (a feed opened in a browser is just XML).
+  // Buttons that open an Apple podcast app do nothing on Windows or Android: remove them there.
+  if (!/Mac|iPhone|iPad/.test(navigator.userAgent)) document.querySelectorAll('[data-apple-only]').forEach((li) => li.remove());
+
+  // "Copy podcast address" copies it (a feed opened in a browser is just XML, or opens an RSS reader).
   document.querySelectorAll('[data-copy]').forEach((a) => a.addEventListener('click', async (e) => {
     if (!navigator.clipboard) return;
     e.preventDefault();
     await navigator.clipboard.writeText(a.dataset.copy);
     const was = a.textContent;
-    a.textContent = 'Feed address copied';
+    a.textContent = 'Address copied';
     setTimeout(() => { a.textContent = was; }, 2500);
   }));
 })();

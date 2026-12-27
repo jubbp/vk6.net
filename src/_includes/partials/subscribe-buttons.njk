@@ -1,7 +1,12 @@
+{#- podcast:// and overcast:// open the app itself; a plain feed link opens the visitor's RSS reader.
+    They only work on Apple devices, so site.js removes them elsewhere (data-apple-only). Once Apple's
+    own listing follows our feed, put its address in settings.json podcast.apple: that works anywhere. -#}
 <ul class="sub-buttons">
-  {%- if settings.podcast.apple %}<li><a class="button ghost" href="{{ settings.podcast.apple }}">Apple Podcasts</a></li>{% endif %}
+  {%- if settings.podcast.apple %}<li><a class="button ghost" href="{{ settings.podcast.apple }}">Apple Podcasts</a></li>
+  {%- else %}<li data-apple-only><a class="button ghost" href="{{ settings.podcast.feed | replace('https://', 'podcast://') }}">Apple Podcasts</a></li>{% endif %}
+  <li data-apple-only><a class="button ghost" href="overcast://x-callback-url/add?url={{ settings.podcast.feed | urlencode }}">Overcast</a></li>
   {%- if settings.podcast.spotify %}<li><a class="button ghost" href="{{ settings.podcast.spotify }}">Spotify</a></li>{% endif %}
   {%- if settings.podcast.pocketCasts %}<li><a class="button ghost" href="{{ settings.podcast.pocketCasts }}">Pocket Casts</a></li>{% endif %}
-  <li><a class="button ghost" href="{{ settings.podcast.feed }}" data-copy="{{ settings.podcast.feed }}">Podcast feed (RSS)</a></li>
-  <li><a class="button ghost" href="{{ '/subscribe/' | url }}">Weekly email</a></li>
+  <li><a class="button ghost" href="{{ settings.podcast.feed }}" data-copy="{{ settings.podcast.feed }}">Copy podcast address</a></li>
+  {%- if not onSubscribePage %}<li><a class="button ghost" href="{{ '/subscribe/' | url }}">Weekly email</a></li>{% endif %}
 </ul>

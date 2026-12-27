@@ -5,9 +5,9 @@ eyebrow: Listen
 lede: Get NewsWest automatically every week.
 permalink: /subscribe/
 ---
+{% set onSubscribePage = true %}{% include "partials/subscribe-buttons.njk" %}
+<p class="small">Podcast address: <code>{{ settings.podcast.feed }}</code></p>
 {{ pages.subscribe.html | safe }}
-{% include "partials/subscribe-buttons.njk" %}
-<p class="small">Podcast feed address: <code>{{ settings.podcast.feed }}</code></p>
 {%- if settings.forms.emailSignup %}
 <p><a class="button" href="{{ settings.forms.emailSignup }}">Sign up for the weekly email</a></p>
 {%- else %}
