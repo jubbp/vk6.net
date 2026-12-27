@@ -8,5 +8,4 @@
   {%- if settings.podcast.spotify %}<li><a class="button ghost" href="{{ settings.podcast.spotify }}">Spotify</a></li>{% endif %}
   {%- if settings.podcast.pocketCasts %}<li><a class="button ghost" href="{{ settings.podcast.pocketCasts }}">Pocket Casts</a></li>{% endif %}
   <li><a class="button ghost" href="{{ settings.podcast.feed }}" data-copy="{{ settings.podcast.feed }}">Copy podcast address</a></li>
-  {%- if not onSubscribePage %}<li><a class="button ghost" href="{{ '/subscribe/' | url }}">Weekly email</a></li>{% endif %}
 </ul>

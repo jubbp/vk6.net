@@ -62,8 +62,7 @@
 
   "forms": {
     "callbacks": "https://docs.google.com/forms/d/e/1FAIpQLSfVHjYS4ssYIStg7U2s5ctwvGlzWaPL81SJQE_A02_7v5nlQQ/viewform",
-    "broadcasterSignup": "https://docs.google.com/forms/d/e/1FAIpQLSfPjCqIUCVemNxsdCKNxdlIrQj2tQoSkLTSkgUv73t75V8abg/viewform",
-    "emailSignup": ""
+    "broadcasterSignup": "https://docs.google.com/forms/d/e/1FAIpQLSfPjCqIUCVemNxsdCKNxdlIrQj2tQoSkLTSkgUv73t75V8abg/viewform"
   },
 
   "podcast": {
