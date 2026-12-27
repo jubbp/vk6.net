@@ -396,15 +396,15 @@
   }
  },
  "VK6PCE": {
-  "fetched": "2026-11-01T09:26:21.553Z",
+  "fetched": "2026-12-23T22:03:17.685Z",
   "hunter": {
-   "parks": 25,
-   "qsos": 39
+   "parks": 26,
+   "qsos": 40
   },
   "activator": {
-   "activations": 0,
-   "parks": 0,
-   "qsos": 0
+   "activations": 1,
+   "parks": 1,
+   "qsos": 41
   }
  },
  "VK6PRF": {
