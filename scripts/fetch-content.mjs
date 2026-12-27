@@ -1,12 +1,11 @@
 // Pulls live content into content/_live/ before a build:
-//   episodes (bucket episodes.json, else the podcast feed), page text from Google Docs,
+//   episodes (the bucket's file list, chapters and producers' show notes), page text from Google Docs,
 //   and the broadcasts and clubs Sheets.
 // Everything is read from public "anyone with the link" exports, so no credentials are needed.
 // A failed fetch only warns: the build falls back to the copies in content/.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { XMLParser } from 'fast-xml-parser';
 
 const root = new URL('../content/', import.meta.url);
 const live = new URL('_live/', root);
@@ -33,36 +32,6 @@ async function step(name, fn) {
 }
 
 // --- Episodes ---------------------------------------------------------------
-
-function fromFeed(xml) {
-  const doc = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '' }).parse(xml);
-  const items = [].concat(doc?.rss?.channel?.item ?? []);
-  return items.map((it) => {
-    const audio = it.enclosure?.url ?? '';
-    const m = audio.match(/(\d{4})(\d{2})(\d{2})\.newswest\.mp3/);
-    const date = m ? `${m[1]}-${m[2]}-${m[3]}` : new Date(it.pubDate).toISOString().slice(0, 10);
-    const text = String(it.description ?? '');
-    const lines = text.split('\n').map((l) => l.trim());
-    const notes = lines.filter((l) => l.startsWith('- ')).map((l) => {
-      const body = l.slice(2);
-      const i = body.indexOf(': ');
-      const [segment, rest] = i > 0 ? [body.slice(0, i), body.slice(i + 2)] : ['', body];
-      const d = rest.indexOf(' — ');
-      return d > 0 ? { segment, topic: rest.slice(0, d), notes: [rest.slice(d + 3)] } : { segment, topic: rest, notes: [] };
-    });
-    const producer = (text.match(/Produced by ([^\n]+?)\.?\s*$/m) || [])[1] || '';
-    return {
-      date,
-      title: String(it.title ?? `NewsWest, ${date}`),
-      audio,
-      bytes: Number(it.enclosure?.length) || null,
-      producer,
-      items: notes,
-      summary: notes.length ? '' : lines.filter(Boolean).join(' '),
-      transcript: null,
-    };
-  });
-}
 
 // Demo source: the current audio host's Apache listings (root = current episode, archive/YYYY/MM/).
 async function fromOldHost(base) {
@@ -164,31 +133,22 @@ await step('episodes', async () => {
       if (!fromRepo[e.date]) cloudUsed++;
     }
     if (cloudUsed) console.log(`      chapters from the transcription job for ${cloudUsed} episode(s)`);
-    // No transcript segments? Use the show notes the producer entered on the publishing page,
-    // which the publisher writes to showNotesJson for every episode (untimed, with the producer
-    // credit). The podcast feed carries them too, but only for the newest 10 episodes.
-    if (src.feed || src.showNotesJson) {
+    // Producer credits, and the show notes a producer typed for an episode without chapters:
+    // the publisher's own file, written from the ShowNotes Sheet (their source of truth).
+    if (src.showNotesJson) {
       try {
-        const byDate = src.feed ? Object.fromEntries(fromFeed(await get(src.feed)).map((f) => [f.date, f])) : {};
-        if (src.showNotesJson) {
-          try {
-            for (const [d, n] of Object.entries(JSON.parse(await get(src.showNotesJson)))) {
-              byDate[`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`] = {
-                producer: n.producer,
-                items: n.items.map((i) => ({ segment: i.segment, topic: i.topic, notes: i.detail ? [i.detail] : [] })),
-              };
-            }
-          } catch (err) { console.warn(`WARN  show notes file: ${err.message}`); }
-        }
         let used = 0;
+        const notes = JSON.parse(await get(src.showNotesJson));
         for (const e of episodes) {
-          const f = byDate[e.date];
-          if (!f) continue;
-          if (!e.items.length && f.items.length) { e.items = f.items; used++; }
-          if (!e.producer && f.producer) e.producer = f.producer;
+          const n = notes[e.date.replaceAll('-', '')];
+          if (!n) continue;
+          e.producer = n.producer;
+          if (e.items.length || !n.items.length) continue;
+          e.items = n.items.map((i) => ({ segment: i.segment, topic: i.topic, notes: i.detail ? [i.detail] : [] }));
+          used++;
         }
         if (used) console.log(`      producers' show notes for ${used} episode(s)`);
-      } catch (err) { console.warn(`WARN  feed notes: ${err.message}`); }
+      } catch (err) { console.warn(`WARN  show notes file: ${err.message}`); }
     }
     if (src.weeklyNotesDoc) try {
       const n = notesFromDoc(await get(`https://docs.google.com/document/d/${src.weeklyNotesDoc}/export?format=md`));
@@ -200,14 +160,7 @@ await step('episodes', async () => {
     if (src.bucket) return `${episodes.length} episodes from ${src.bucket}`;
     return `${episodes.length} episodes from ${src.oldHost}${src.audioMirror ? `, ${mirrored} playing from ${src.audioMirror}` : ''}`;
   }
-  try {
-    episodes = JSON.parse(await get(src.episodesJson));
-  } catch {
-    episodes = fromFeed(await get(src.feed));
-  }
-  episodes.sort((a, b) => b.date.localeCompare(a.date));
-  await writeFile(new URL('episodes.json', live), JSON.stringify(episodes, null, 1));
-  return `${episodes.length} episodes`;
+  throw new Error('no episode source: set sources.bucket in settings.json');
 });
 
 // --- Google Docs (page text) ------------------------------------------------

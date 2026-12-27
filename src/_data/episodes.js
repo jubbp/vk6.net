@@ -1,4 +1,4 @@
-// Episodes, newest first, from the bucket's episodes.json or the podcast feed (scripts/fetch-content.mjs).
+// Episodes, newest first, from the audio bucket (scripts/fetch-content.mjs).
 import { readContent } from '../_lib/content.js';
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
