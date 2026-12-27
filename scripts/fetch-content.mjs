@@ -80,6 +80,7 @@ function notesFromDoc(md) {
   return { day: date[1], month: date[2], year: date[3], producer, items };
 }
 
+let gotEpisodes = false;
 await step('episodes', async () => {
   let episodes;
   if (src.bucket || src.oldHost) {
@@ -103,36 +104,23 @@ await step('episodes', async () => {
       const inBucket = new Set(episodes.filter((e) => e.audio.startsWith(src.audioMirror)).map((e) => e.date));
       episodes = episodes.filter((e) => e.audio.startsWith(src.audioMirror) || !inBucket.has(e.date));
     }
-    // Chapters (date, seconds, title, presenter), one TSV line each, from two places:
-    // 1. the cloud transcription job's file in the bucket (every episode it has processed);
-    // 2. the copy kept in content/ (the archive from the transcription trial, plus hand corrections),
-    //    or the working copy next door if present. An episode in this file wins over the bucket's,
-    //    so a hand correction always sticks.
-    const parseChapters = (text) => {
-      const byDate = {};
-      for (const line of text.split('\n')) {
-        const [d, sec, title, who] = line.split('\t');
-        if (!/^\d{8}$/.test(d || '') || !title) continue;
-        (byDate[`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`] ??= []).push({ segment: (who || '').trim(), topic: title.trim(), start: Number(sec) || 0, notes: [] });
-      }
-      return byDate;
-    };
-    let fromCloud = {};
-    if (src.chaptersBucket) {
-      try { fromCloud = parseChapters(await get(src.chaptersBucket)); }
-      catch (err) { console.warn(`WARN  bucket chapters: ${err.message}`); }
+    // Chapters: the one master list in the audio bucket (date, seconds, title, presenter),
+    // kept by the transcription job and corrected there. Without it the build stops (below),
+    // so the site never goes out with its show notes missing.
+    const chapters = {};
+    for (const line of (await get(src.chapters)).split(/\r?\n/)) {
+      const [d, sec, title, who] = line.split('\t');
+      if (!/^\d{8}$/.test(d || '') || !title) continue;
+      (chapters[`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`] ??= []).push({ segment: (who || '').trim(), topic: title.trim(), start: Number(sec) || 0, notes: [] });
     }
-    const local = src.chaptersLocal && new URL(`../${src.chaptersLocal}`, root);
-    const tsv = local && existsSync(local) ? local : src.chapters && new URL(src.chapters, root);
-    const fromRepo = tsv && existsSync(tsv) ? parseChapters(await readFile(tsv, 'utf8')) : {};
-    const chapters = { ...fromCloud, ...fromRepo };
-    let cloudUsed = 0;
+    let withChapters = 0;
     for (const e of episodes) {
       if (!chapters[e.date]) continue;
       e.items = chapters[e.date].sort((a, b) => a.start - b.start);
-      if (!fromRepo[e.date]) cloudUsed++;
+      withChapters++;
     }
-    if (cloudUsed) console.log(`      chapters from the transcription job for ${cloudUsed} episode(s)`);
+    if (!withChapters) throw new Error('the chapter list is empty');
+    console.log(`      chapters for ${withChapters} episode(s)`);
     // Producer credits, and the show notes a producer typed for an episode without chapters:
     // the publisher's own file, written from the ShowNotes Sheet (their source of truth).
     if (src.showNotesJson) {
@@ -157,11 +145,18 @@ await step('episodes', async () => {
     } catch { /* notes are optional */ }
     episodes.sort((a, b) => b.date.localeCompare(a.date));
     await writeFile(new URL('episodes.json', live), JSON.stringify(episodes, null, 1));
+    gotEpisodes = true;
     if (src.bucket) return `${episodes.length} episodes from ${src.bucket}`;
     return `${episodes.length} episodes from ${src.oldHost}${src.audioMirror ? `, ${mirrored} playing from ${src.audioMirror}` : ''}`;
   }
   throw new Error('no episode source: set sources.bucket in settings.json');
 });
+
+// There is no fallback copy of the episodes: stop, and leave the live site as it is.
+if (!gotEpisodes) {
+  console.error('STOP  no episodes or chapters, so nothing will be published');
+  process.exit(1);
+}
 
 // --- Google Docs (page text) ------------------------------------------------
 
