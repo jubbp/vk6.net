@@ -37,6 +37,12 @@ export default function (config) {
   });
   config.addFilter('thousands', (n) => Number(n || 0).toLocaleString('en-AU'));
   config.addFilter('shortDate', (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', ''));
+  // Like shortDate, but says the year when it isn't this one ("12 Nov 2025").
+  config.addFilter('pastDate', (iso) => {
+    const thisYear = new Date().toLocaleDateString('en-AU', { year: 'numeric', timeZone: 'Australia/Perth' });
+    const year = iso.slice(0, 4);
+    return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-AU', { ...(year === thisYear ? { weekday: 'short' } : { year: 'numeric' }), day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
+  });
   config.addFilter('monthName', (ym) => new Date(ym + '-01T00:00:00Z').toLocaleDateString('en-AU', { month: 'long', year: 'numeric', timeZone: 'UTC' }));
   config.addFilter('perthTime', (iso) => new Date(iso).toLocaleString('en-AU', { timeZone: 'Australia/Perth', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }));
   config.addFilter('concat', (a, b) => [...(a || []), ...(b || [])]);

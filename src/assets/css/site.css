@@ -463,6 +463,7 @@ table.lb tbody tr:first-child td { font-weight: 700; }
 .tile > h2:first-child small { font: 500 0.74rem var(--sans); opacity: .85; margin-left: 6px; }
 .tile .feed { font-size: 0.9rem; gap: 9px; }
 .tile .feed li { grid-template-columns: 4.6em 1fr; }
+.tile .feed-dates li { grid-template-columns: 6em 1fr; }   /* room for "Sun 13 Dec" */
 .tile .feed .when { font-size: 0.74rem; }
 .tile .segs li { grid-template-columns: 3.4em 1fr; }
 .tile .segs a.when { text-decoration: none; }
