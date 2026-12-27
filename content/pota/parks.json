@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T22:02:57.335Z",
+ "fetched": "2026-12-27T22:03:09.121Z",
  "parks": [
   {
    "reference": "AU-0003",
@@ -2335,9 +2335,9 @@
    "longitude": 116.061,
    "grid": "OF88aa",
    "locationDesc": "AU-WA",
-   "attempts": 85,
-   "activations": 67,
-   "qsos": 1940,
+   "attempts": 86,
+   "activations": 68,
+   "qsos": 1951,
    "website": "https://www.bibbulmuntrack.org.au/the-track/",
    "notes": "1000km from Kalamunda to Albany. The track passes through these VK parks -  0105, 0172, 0111, 0076, 0092, 0013, 0015, 0115, 0170, 2912, 0119, 0125, 0108, 0168, 0145, 0043, 0023, 0049, 0011, 0014, 0030."
   },
@@ -17779,9 +17779,9 @@
    "longitude": 116.105,
    "grid": "OF86bo",
    "locationDesc": "AU-WA",
-   "attempts": 23,
-   "activations": 23,
-   "qsos": 441,
+   "attempts": 24,
+   "activations": 24,
+   "qsos": 452,
    "website": "https://en.wikipedia.org/wiki/Mungalup,_Western_Australia",
    "notes": "https://www.meta.com.au/dmdocuments/WhatisPOTA.pdf"
   },

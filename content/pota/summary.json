@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T22:02:57.335Z",
+ "generated": "2026-12-27T22:03:09.121Z",
  "parks": {
   "total": 1463,
   "activated": 477,
@@ -25,12 +25,36 @@
   ]
  },
  "totals": {
-  "activations": 1749,
-  "qsos": 41356,
+  "activations": 1751,
+  "qsos": 41378,
   "vk6Activators": 32,
   "huntersChecked": 41
  },
  "recent": [
+  {
+   "date": "2026-12-26",
+   "seen": "2026-12-28",
+   "call": "VK6DS",
+   "ref": "AU-1144",
+   "qsos": 11,
+   "cw": 0,
+   "data": 11,
+   "phone": 0,
+   "park": "Bibbulmun State Trail",
+   "late": false
+  },
+  {
+   "date": "2026-12-26",
+   "seen": "2026-12-28",
+   "call": "VK6DS",
+   "ref": "AU-10052",
+   "qsos": 11,
+   "cw": 0,
+   "data": 11,
+   "phone": 0,
+   "park": "Mungalup State Forest",
+   "late": false
+  },
   {
    "date": "2026-01-17",
    "seen": "2026-12-24",
@@ -171,25 +195,25 @@
    "park": "Rapids Conservation Park"
   }
  ],
- "monthCount": 7,
+ "monthCount": 9,
  "activatorsYear": [
   {
    "call": "VK6DS",
-   "activations": 77,
+   "activations": 79,
    "parks": 27,
-   "qsos": 1897
+   "qsos": 1919
   },
   {
    "call": "VK6MFP",
-   "activations": 73,
+   "activations": 72,
    "parks": 44,
-   "qsos": 1704
+   "qsos": 1693
   },
   {
    "call": "VK6ALE",
-   "activations": 58,
-   "parks": 43,
-   "qsos": 2746
+   "activations": 57,
+   "parks": 42,
+   "qsos": 2708
   },
   {
    "call": "VK6KN",
@@ -243,9 +267,9 @@
   },
   {
    "call": "VK6DS",
-   "activations": 423,
+   "activations": 425,
    "parks": 90,
-   "qsos": 9188
+   "qsos": 9210
   },
   {
    "call": "VK6KN",
@@ -415,15 +439,15 @@
   "2023": 162,
   "2024": 484,
   "2025": 568,
-  "2026": 450
+  "2026": 452
  },
  "months": [
   {
    "month": "2026-12",
-   "activations": 4,
-   "parks": 4,
+   "activations": 6,
+   "parks": 6,
    "firstEver": 1,
-   "qsos": 211,
+   "qsos": 233,
    "top": {
     "call": "VK6MFP",
     "activations": 2
