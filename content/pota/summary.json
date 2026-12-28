@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T22:03:09.121Z",
+ "generated": "2026-12-28T22:03:38.632Z",
  "parks": {
   "total": 1463,
   "activated": 477,
@@ -25,12 +25,72 @@
   ]
  },
  "totals": {
-  "activations": 1751,
-  "qsos": 41378,
+  "activations": 1760,
+  "qsos": 41488,
   "vk6Activators": 32,
   "huntersChecked": 41
  },
  "recent": [
+  {
+   "date": "2026-12-28",
+   "seen": "2026-12-29",
+   "call": "VK6ALE",
+   "ref": "AU-2993",
+   "qsos": 11,
+   "cw": 0,
+   "data": 0,
+   "phone": 11,
+   "park": "Helena River Management Area",
+   "late": false
+  },
+  {
+   "date": "2026-12-28",
+   "seen": "2026-12-29",
+   "call": "VK6ALE",
+   "ref": "AU-3025",
+   "qsos": 11,
+   "cw": 0,
+   "data": 0,
+   "phone": 11,
+   "park": "Swan River Management Area",
+   "late": false
+  },
+  {
+   "date": "2026-12-28",
+   "seen": "2026-12-29",
+   "call": "VK6ALE",
+   "ref": "AU-10565",
+   "qsos": 11,
+   "cw": 0,
+   "data": 0,
+   "phone": 11,
+   "park": "Swan National Wild and Scenic River",
+   "late": false
+  },
+  {
+   "date": "2026-12-27",
+   "seen": "2026-12-29",
+   "call": "VK6DS",
+   "ref": "AU-1144",
+   "qsos": 15,
+   "cw": 0,
+   "data": 14,
+   "phone": 1,
+   "park": "Bibbulmun State Trail",
+   "late": false
+  },
+  {
+   "date": "2026-12-27",
+   "seen": "2026-12-29",
+   "call": "VK6DS",
+   "ref": "AU-10052",
+   "qsos": 15,
+   "cw": 0,
+   "data": 14,
+   "phone": 1,
+   "park": "Mungalup State Forest",
+   "late": false
+  },
   {
    "date": "2026-12-26",
    "seen": "2026-12-28",
@@ -54,6 +114,54 @@
    "phone": 0,
    "park": "Mungalup State Forest",
    "late": false
+  },
+  {
+   "date": "2026-10-17",
+   "seen": "2026-12-29",
+   "call": "VK6XNP",
+   "ref": "AU-3608",
+   "qsos": 12,
+   "cw": 0,
+   "data": 5,
+   "phone": 7,
+   "park": "Lake Ninan Nature Reserve",
+   "late": true
+  },
+  {
+   "date": "2026-10-17",
+   "seen": "2026-12-29",
+   "call": "VK6XNP",
+   "ref": "AU-3692",
+   "qsos": 12,
+   "cw": 0,
+   "data": 5,
+   "phone": 7,
+   "park": "Namelcatchem Nature Reserve",
+   "late": true
+  },
+  {
+   "date": "2026-10-17",
+   "seen": "2026-12-29",
+   "call": "VK6XNP",
+   "ref": "AU-3148",
+   "qsos": 11,
+   "cw": 0,
+   "data": 9,
+   "phone": 2,
+   "park": "Wongamine Nature Park",
+   "late": true
+  },
+  {
+   "date": "2026-07-19",
+   "seen": "2026-12-29",
+   "call": "VK6XNP",
+   "ref": "AU-11343",
+   "qsos": 12,
+   "cw": 0,
+   "data": 1,
+   "phone": 11,
+   "park": "Lake Goollelal Water Management Area",
+   "late": true
   },
   {
    "date": "2026-01-17",
@@ -195,25 +303,25 @@
    "park": "Rapids Conservation Park"
   }
  ],
- "monthCount": 9,
+ "monthCount": 14,
  "activatorsYear": [
   {
    "call": "VK6DS",
-   "activations": 79,
+   "activations": 81,
    "parks": 27,
-   "qsos": 1919
+   "qsos": 1949
   },
   {
    "call": "VK6MFP",
-   "activations": 72,
+   "activations": 71,
    "parks": 44,
-   "qsos": 1693
+   "qsos": 1682
   },
   {
    "call": "VK6ALE",
-   "activations": 57,
+   "activations": 60,
    "parks": 42,
-   "qsos": 2708
+   "qsos": 2741
   },
   {
    "call": "VK6KN",
@@ -247,9 +355,9 @@
   },
   {
    "call": "VK6XNP",
-   "activations": 11,
-   "parks": 10,
-   "qsos": 144
+   "activations": 15,
+   "parks": 14,
+   "qsos": 191
   },
   {
    "call": "VK6DEV",
@@ -267,9 +375,9 @@
   },
   {
    "call": "VK6DS",
-   "activations": 425,
+   "activations": 427,
    "parks": 90,
-   "qsos": 9210
+   "qsos": 9240
   },
   {
    "call": "VK6KN",
@@ -279,9 +387,9 @@
   },
   {
    "call": "VK6ALE",
-   "activations": 97,
+   "activations": 100,
    "parks": 64,
-   "qsos": 4024
+   "qsos": 4057
   },
   {
    "call": "VK6LK",
@@ -314,6 +422,12 @@
    "qsos": 527
   },
   {
+   "call": "VK6XNP",
+   "activations": 21,
+   "parks": 20,
+   "qsos": 266
+  },
+  {
    "call": "VK6AGT",
    "activations": 20,
    "parks": 5,
@@ -324,12 +438,6 @@
    "activations": 20,
    "parks": 15,
    "qsos": 352
-  },
-  {
-   "call": "VK6XNP",
-   "activations": 17,
-   "parks": 16,
-   "qsos": 219
   },
   {
    "call": "VK6JK",
@@ -353,68 +461,68 @@
  "hunters": [
   {
    "call": "VK6NU",
-   "parks": 1147,
-   "qsos": 1931
+   "parks": 1184,
+   "qsos": 1987
   },
   {
    "call": "VK6JK",
-   "parks": 709,
-   "qsos": 1423
+   "parks": 713,
+   "qsos": 1432
   },
   {
    "call": "VK6LK",
-   "parks": 641,
-   "qsos": 2045
+   "parks": 653,
+   "qsos": 2075
   },
   {
    "call": "VK6AAX",
-   "parks": 588,
-   "qsos": 1080
+   "parks": 610,
+   "qsos": 1119
   },
   {
    "call": "VK6DS",
-   "parks": 527,
-   "qsos": 1089
+   "parks": 534,
+   "qsos": 1099
   },
   {
    "call": "VK6ASK",
-   "parks": 342,
-   "qsos": 864
+   "parks": 347,
+   "qsos": 876
   },
   {
    "call": "VK6DEV",
-   "parks": 311,
-   "qsos": 497
+   "parks": 315,
+   "qsos": 511
+  },
+  {
+   "call": "VK6WTF",
+   "parks": 314,
+   "qsos": 719
   },
   {
    "call": "VK6EK",
    "parks": 304,
-   "qsos": 579
+   "qsos": 585
   },
   {
    "call": "VK6BAD",
-   "parks": 291,
-   "qsos": 390
-  },
-  {
-   "call": "VK6WTF",
-   "parks": 269,
-   "qsos": 598
+   "parks": 301,
+   "qsos": 407
   },
   {
    "call": "VK6MFP",
    "parks": 260,
-   "qsos": 570
+   "qsos": 571
   },
   {
    "call": "VK6ADM",
-   "parks": 252,
-   "qsos": 408
+   "parks": 256,
+   "qsos": 420
   },
   {
    "call": "VK6ALE",
-   "parks": 251,
-   "qsos": 458
+   "parks": 253,
+   "qsos": 461
   },
   {
    "call": "VK6AJP",
@@ -423,8 +531,8 @@
   },
   {
    "call": "VK6KN",
-   "parks": 155,
-   "qsos": 387
+   "parks": 156,
+   "qsos": 389
   }
  ],
  "years": {
@@ -439,18 +547,18 @@
   "2023": 162,
   "2024": 484,
   "2025": 568,
-  "2026": 452
+  "2026": 461
  },
  "months": [
   {
    "month": "2026-12",
-   "activations": 6,
-   "parks": 6,
+   "activations": 11,
+   "parks": 9,
    "firstEver": 1,
-   "qsos": 233,
+   "qsos": 296,
    "top": {
-    "call": "VK6MFP",
-    "activations": 2
+    "call": "VK6ALE",
+    "activations": 4
    }
   },
   {
@@ -466,10 +574,10 @@
   },
   {
    "month": "2026-10",
-   "activations": 25,
+   "activations": 28,
    "parks": 22,
    "firstEver": 18,
-   "qsos": 638,
+   "qsos": 673,
    "top": {
     "call": "VK6ALE",
     "activations": 7
@@ -499,10 +607,10 @@
   },
   {
    "month": "2026-07",
-   "activations": 69,
-   "parks": 37,
+   "activations": 70,
+   "parks": 38,
    "firstEver": 14,
-   "qsos": 1557,
+   "qsos": 1569,
    "top": {
     "call": "VK6ALE",
     "activations": 13
