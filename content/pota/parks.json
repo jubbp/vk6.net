@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T22:03:38.632Z",
+ "fetched": "2026-12-29T22:03:01.337Z",
  "parks": [
   {
    "reference": "AU-0003",
@@ -47,9 +47,9 @@
    "longitude": 115.676,
    "grid": "OF78ul",
    "locationDesc": "AU-WA",
-   "attempts": 7,
-   "activations": 6,
-   "qsos": 181,
+   "attempts": 8,
+   "activations": 7,
+   "qsos": 266,
    "website": null,
    "notes": null
   },

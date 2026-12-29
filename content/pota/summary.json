@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T22:03:38.632Z",
+ "generated": "2026-12-29T22:03:01.337Z",
  "parks": {
   "total": 1463,
   "activated": 477,
@@ -25,12 +25,24 @@
   ]
  },
  "totals": {
-  "activations": 1760,
-  "qsos": 41488,
+  "activations": 1761,
+  "qsos": 41573,
   "vk6Activators": 32,
   "huntersChecked": 41
  },
  "recent": [
+  {
+   "date": "2026-12-29",
+   "seen": "2026-12-30",
+   "call": "VK6WTF",
+   "ref": "AU-0006",
+   "qsos": 85,
+   "cw": 0,
+   "data": 79,
+   "phone": 6,
+   "park": "Yanchep National Park",
+   "late": false
+  },
   {
    "date": "2026-12-28",
    "seen": "2026-12-29",
@@ -303,7 +315,7 @@
    "park": "Rapids Conservation Park"
   }
  ],
- "monthCount": 14,
+ "monthCount": 15,
  "activatorsYear": [
   {
    "call": "VK6DS",
@@ -313,9 +325,9 @@
   },
   {
    "call": "VK6MFP",
-   "activations": 71,
-   "parks": 44,
-   "qsos": 1682
+   "activations": 69,
+   "parks": 42,
+   "qsos": 1647
   },
   {
    "call": "VK6ALE",
@@ -331,9 +343,9 @@
   },
   {
    "call": "VK6WTF",
-   "activations": 43,
+   "activations": 44,
    "parks": 31,
-   "qsos": 1213
+   "qsos": 1298
   },
   {
    "call": "VK6ASK",
@@ -405,9 +417,9 @@
   },
   {
    "call": "VK6WTF",
-   "activations": 43,
+   "activations": 44,
    "parks": 31,
-   "qsos": 1213
+   "qsos": 1298
   },
   {
    "call": "VK6EK",
@@ -547,15 +559,15 @@
   "2023": 162,
   "2024": 484,
   "2025": 568,
-  "2026": 461
+  "2026": 462
  },
  "months": [
   {
    "month": "2026-12",
-   "activations": 11,
-   "parks": 9,
+   "activations": 12,
+   "parks": 10,
    "firstEver": 1,
-   "qsos": 296,
+   "qsos": 381,
    "top": {
     "call": "VK6ALE",
     "activations": 4
