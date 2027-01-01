@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-31T22:03:13.328Z",
+ "fetched": "2027-01-01T22:02:56.180Z",
  "parks": [
   {
    "reference": "AU-0003",
@@ -164,9 +164,9 @@
    "longitude": 115.95,
    "grid": "OF76xp",
    "locationDesc": "AU-WA",
-   "attempts": 9,
-   "activations": 9,
-   "qsos": 159,
+   "attempts": 10,
+   "activations": 10,
+   "qsos": 169,
    "website": null,
    "notes": null
   },
@@ -2335,9 +2335,9 @@
    "longitude": 116.061,
    "grid": "OF88aa",
    "locationDesc": "AU-WA",
-   "attempts": 87,
-   "activations": 69,
-   "qsos": 1966,
+   "attempts": 89,
+   "activations": 71,
+   "qsos": 2002,
    "website": "https://www.bibbulmuntrack.org.au/the-track/",
    "notes": "1000km from Kalamunda to Albany. The track passes through these VK parks -  0105, 0172, 0111, 0076, 0092, 0013, 0015, 0115, 0170, 2912, 0119, 0125, 0108, 0168, 0145, 0043, 0023, 0049, 0011, 0014, 0030."
   },
@@ -5884,9 +5884,9 @@
    "longitude": 116.127,
    "grid": "OF86bo",
    "locationDesc": "AU-WA",
-   "attempts": 54,
-   "activations": 45,
-   "qsos": 1187,
+   "attempts": 55,
+   "activations": 46,
+   "qsos": 1207,
    "website": "https://collie-wa.aussiefunadvisor.com/wyvern-road-nature-reserve/",
    "notes": "Managed by the Department of Parks and Wildlife."
   },
@@ -17779,9 +17779,9 @@
    "longitude": 116.105,
    "grid": "OF86bo",
    "locationDesc": "AU-WA",
-   "attempts": 25,
-   "activations": 25,
-   "qsos": 467,
+   "attempts": 26,
+   "activations": 26,
+   "qsos": 493,
    "website": "https://en.wikipedia.org/wiki/Mungalup,_Western_Australia",
    "notes": "https://www.meta.com.au/dmdocuments/WhatisPOTA.pdf"
   },

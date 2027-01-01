@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T22:03:13.328Z",
+ "generated": "2027-01-01T22:02:56.180Z",
  "parks": {
   "total": 1463,
   "activated": 477,
@@ -25,12 +25,48 @@
   ]
  },
  "totals": {
-  "activations": 1761,
-  "qsos": 41573,
+  "activations": 1766,
+  "qsos": 41665,
   "vk6Activators": 32,
   "huntersChecked": 41
  },
  "recent": [
+  {
+   "date": "2027-01-01",
+   "seen": "2027-01-02",
+   "call": "VK6DS",
+   "ref": "AU-3303",
+   "qsos": 20,
+   "cw": 0,
+   "data": 4,
+   "phone": 16,
+   "park": "Wyvern Road Nature Reserve",
+   "late": false
+  },
+  {
+   "date": "2027-01-01",
+   "seen": "2027-01-02",
+   "call": "VK6DS",
+   "ref": "AU-0015",
+   "qsos": 10,
+   "cw": 0,
+   "data": 10,
+   "phone": 0,
+   "park": "Wellington National Park",
+   "late": false
+  },
+  {
+   "date": "2027-01-01",
+   "seen": "2027-01-02",
+   "call": "VK6DS",
+   "ref": "AU-1144",
+   "qsos": 10,
+   "cw": 0,
+   "data": 10,
+   "phone": 0,
+   "park": "Bibbulmun State Trail",
+   "late": false
+  },
   {
    "date": "2026-12-29",
    "seen": "2026-12-30",
@@ -42,6 +78,30 @@
    "phone": 6,
    "park": "Yanchep National Park",
    "late": false
+  },
+  {
+   "date": "2026-12-29",
+   "seen": "2027-01-02",
+   "call": "VK6DS",
+   "ref": "AU-1144",
+   "qsos": 26,
+   "cw": 1,
+   "data": 25,
+   "phone": 0,
+   "park": "Bibbulmun State Trail",
+   "late": true
+  },
+  {
+   "date": "2026-12-29",
+   "seen": "2027-01-02",
+   "call": "VK6DS",
+   "ref": "AU-10052",
+   "qsos": 26,
+   "cw": 1,
+   "data": 25,
+   "phone": 0,
+   "park": "Mungalup State Forest",
+   "late": true
   },
   {
    "date": "2026-12-28",
@@ -222,13 +282,13 @@
    "park": "Goldfields Woodlands National Park"
   }
  ],
- "monthCount": 12,
+ "monthCount": 17,
  "activatorsYear": [
   {
    "call": "VK6DS",
-   "activations": 79,
+   "activations": 84,
    "parks": 27,
-   "qsos": 1915
+   "qsos": 2007
   },
   {
    "call": "VK6MFP",
@@ -244,9 +304,9 @@
   },
   {
    "call": "VK6KN",
-   "activations": 55,
+   "activations": 54,
    "parks": 19,
-   "qsos": 1870
+   "qsos": 1832
   },
   {
    "call": "VK6WTF",
@@ -294,9 +354,9 @@
   },
   {
    "call": "VK6DS",
-   "activations": 427,
+   "activations": 432,
    "parks": 90,
-   "qsos": 9240
+   "qsos": 9332
   },
   {
    "call": "VK6KN",
@@ -466,18 +526,30 @@
   "2023": 162,
   "2024": 484,
   "2025": 568,
-  "2026": 462
+  "2026": 464,
+  "2027": 3
  },
  "months": [
   {
+   "month": "2027-01",
+   "activations": 3,
+   "parks": 3,
+   "firstEver": 0,
+   "qsos": 40,
+   "top": {
+    "call": "VK6DS",
+    "activations": 3
+   }
+  },
+  {
    "month": "2026-12",
-   "activations": 12,
+   "activations": 14,
    "parks": 10,
    "firstEver": 1,
-   "qsos": 381,
+   "qsos": 433,
    "top": {
-    "call": "VK6ALE",
-    "activations": 4
+    "call": "VK6DS",
+    "activations": 6
    }
   },
   {
@@ -720,17 +792,6 @@
    "top": {
     "call": "VK6MFP",
     "activations": 21
-   }
-  },
-  {
-   "month": "2025-01",
-   "activations": 35,
-   "parks": 24,
-   "firstEver": 10,
-   "qsos": 989,
-   "top": {
-    "call": "VK6DS",
-    "activations": 11
    }
   }
  ]
